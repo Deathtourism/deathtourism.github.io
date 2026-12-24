@@ -1,54 +1,327 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="CTF writeups, notes, and technical documentation.">
 
-<html lang="en-us">
-  <head>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-    </style>
-    <meta name=viewport content=width-device-width, initial-scale=1.0>
-    <link rel=icon href=./images/image1.png type=image/x-icon id="1">
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
-    <link rel=stylesheet href=../css/index.css>
-    <title> - Deathtourism </title>
-     <meta charset="UTF-8"> 
-  </head>  
-  <body>
-    <div id="NavBar">
-      <div class="Username">
-        <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" title="TryHackMe Profile">
-          <img src="./images/image2.png" alt="Systmctl">
+  <link rel="icon" href="./images/image1.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <title> - Writeups / Deathtourism </title>
+
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #9696a2;
+      --faint: #6f707b;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #NavBar {
+      min-height: 66px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+
+    .Username {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .Username img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    #NickName span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #NavBar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 34px);
+    }
+
+    #NavBar > div:last-child > div {
+      color: #d0cfda;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color .18s ease;
+    }
+
+    #NavBar > div:last-child > div:hover {
+      color: var(--accent);
+    }
+
+    main {
+      width: min(100% - 40px, 690px);
+      margin: 0 auto;
+      padding: 100px 0 112px;
+      flex: 1;
+    }
+
+    .pathline {
+      margin-bottom: 23px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .025em;
+    }
+
+    .pathline .slash {
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 35px);
+      line-height: 1.2;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    .intro-copy {
+      max-width: 530px;
+      margin: 17px 0 48px;
+      color: #b7b7c1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      color: #d4d3df;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+
+    .section-title .hash {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    #WriteupsList {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 230px));
+      gap: 16px;
+    }
+
+    .writeup-card {
+      display: block;
+      overflow: hidden;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .02);
+      transition: border-color .18s ease, background .18s ease, transform .18s ease;
+    }
+
+    .writeup-card:hover {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, .04);
+      transform: translateY(-2px);
+    }
+
+    .writeup-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .writeup-card h2 {
+      margin: 15px 2px 8px;
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+
+    .writeup-card p {
+      margin: 7px 2px;
+      color: #b7b7c1;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .writeup-card .category {
+      color: var(--faint);
+      font: 10px var(--mono);
+      text-transform: uppercase;
+    }
+
+    footer {
+      width: 100%;
+      min-height: 35px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 18px;
+      flex-wrap: wrap;
+      background: #303035;
+      border-top: 1px solid #3b3b42;
+      color: #777782;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      #NavBar {
+        padding: 13px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      #NavBar > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      #NavBar > div:last-child > div {
+        font-size: 11px;
+      }
+
+      main {
+        width: calc(100% - 38px);
+        padding: 75px 0 82px;
+      }
+
+      .intro-copy {
+        margin-bottom: 38px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="NavBar" aria-label="Main navigation">
+    <div class="Username">
+      <a
+        href="https://tryhackme.com/p/Decaying"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Deathtourism TryHackMe profile"
+      >
+        <img src="./images/image2.png" alt="Deathtourism's profile picture">
+      </a>
+
+      <div id="NickName">
+        <a
+          href="https://github.com/Deathtourism"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>- Deathtourism</span>
         </a>
-            <div id="NickName">
-              <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer" title="Github Profile" class="IconLink">
-            <span> - Deathtourism </span>
-          </a>
-        </div>
-      </div>
-      <div>
-        <div id="Home"> <span> ~/Home </span> </div>
-        <div id="About"> <span> ~/About </span></div>
-        <div id="Writeups"> <span> ~/Writeups </span> </div>
-        <div id="Journal"> <span> ~/Journal </span> </div>
       </div>
     </div>
-    <div id="Content">
-      <div id="WriteupsList" style="display:flex; flex-wrap: wrap; gap: 1em;">
-        <a href="./picklerick.html" class="writeup-card" style="text-decoration:none; color:inherit; background: var(--cor2); border-radius: 8px; padding: 1em; width: 300px;">
-        <img src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg" alt="Pickle Rick CTF" style="width:100%; border-radius: 5px;">
-          <h3>Pickle Rick CTF - TryHackMe</h3>
-          <p>Difficulty: Beginner</p>
-          <p>A detailed writeup of the Rick and Morty-themed CTF, providing a step-by-step explanation of the techniques employed.</p>
+
+    <div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="pathline">
+      <span class="slash">~</span> / writeups / index
+    </div>
+
+    <h1>Writeups<span style="color: var(--accent)">.</span></h1>
+
+    <p class="intro-copy">
+      A collection of CTF writeups and notes about what I’ve been learning.
+    </p>
+
+    <section aria-label="Writeups list">
+      <h2 class="section-title">
+        <span class="hash"># ~</span> TryHackMe
+      </h2>
+
+      <div id="WriteupsList">
+        <a href="./picklerick.html" class="writeup-card">
+          <img
+            src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg"
+            alt="Pickle Rick CTF writeup"
+          >
+
+          <h2>Pickle Rick CTF — TryHackMe</h2>
+          <p class="category">CTF / Beginner</p>
+          <p>
+            A writeup of the Rick and Morty-themed challenge, explaining the
+            steps and techniques used.
+          </p>
         </a>
-    </div>
-</div>
-        </div>
-<div id="WriteupViewer"></div>
       </div>
-    </div>
-    <footer> 
-        <span> Hacken bedeutet nicht zu zerstören, sondern zu verstehen. </span>
-    </footer>
-  </body>
-    <script src="../js/index.js" defer></script>
+    </section>
+  </main>
+
+  <footer>
+    <span>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</span>
+  </footer>
+
+  <script src="../js/index.js" defer></script>
+</body>
 </html>
-
