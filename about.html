@@ -1,74 +1,162 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="About Systmctl — a personal space for cybersecurity, programming and technical documentation.">
+  <link rel="icon" href="./images/image1.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>- About / Systmctl</title>
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #aaaab5;
+      --faint: #777782;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; display: flex; flex-direction: column;
+      background: var(--page); color: var(--text); font-family: var(--sans);
+      font-size: 14px; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    #NavBar {
+      min-height: 66px; padding: 0 18px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px; background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+    .Username { display: flex; align-items: center; gap: 12px; }
+    .Username img { width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
+    #NickName span { font-size: 14px; font-weight: 600; }
+    #NavBar > div:last-child { display: flex; align-items: center; gap: clamp(16px, 2.5vw, 34px); }
+    #NavBar > div:last-child > div { color: #d0cfda; font-size: 13px; cursor: pointer; transition: color .18s; }
+    #NavBar > div:last-child > div:hover { color: var(--accent); }
 
-<html lang="en-us">
-  <head>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-    </style>
-    <meta name=viewport content=width-device-width, initial-scale=1.0>
-    <link rel=icon href=./images/image1.png type=image/x-icon id="1">
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
-    <link rel=stylesheet href=../css/index.css>
-    <title> - Deathtourism </title>
-     <meta charset="UTF-8"> 
-  </head>  
-  <body>
-    <div id="NavBar">
-      <div class="Username">
-        <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" title="TryHackMe Profile">
-          <img src="./images/image2.png" alt="Systmctl">
+    main { width: min(100% - 40px, 690px); margin: auto; padding: 76px 0 94px; flex: 1; }
+    .pathline { color: var(--faint); font: 11px var(--mono); margin-bottom: 18px; }
+    .pathline b { color: var(--accent); font-weight: 400; }
+    h1 { margin: 0 0 22px; font-size: clamp(27px, 4vw, 34px); letter-spacing: -.055em; font-weight: 600; }
+    h1 .period { color: var(--accent); }
+    .lead { color: #c4c3ce; font-size: 14px; line-height: 1.95; margin: 0; }
+    .lead strong { color: #e4e1ed; font-weight: 600; }
+    .section { margin-top: 56px; }
+    .section-head {
+      display: flex; align-items: baseline; gap: 12px;
+      margin-bottom: 17px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.075);
+    }
+    .section-no { color: var(--accent); font: 11px var(--mono); }
+    h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.035em; }
+    .section p { margin: 0 0 15px; color: var(--muted); font-size: 13px; line-height: 1.95; }
+    .section p:last-child { margin-bottom: 0; }
+    .section strong { color: #d9d7e2; font-weight: 600; }
+    .file-list { margin: 20px 0 0; padding: 0; list-style: none; }
+    .file-list li {
+      display: grid; grid-template-columns: 105px 1fr; gap: 16px;
+      padding: 13px 10px; border-left: 1px solid rgba(255,255,255,.09);
+      transition: background .18s, border-color .18s;
+    }
+    .file-list li:hover { background: rgba(255,255,255,.025); border-left-color: var(--accent); }
+    .file-name { color: var(--accent); font: 11px var(--mono); }
+    .file-desc { color: var(--muted); font-size: 12px; line-height: 1.75; }
+    blockquote {
+      margin: 48px 0 0; padding: 2px 0 2px 17px;
+      border-left: 2px solid var(--accent);
+      color: #d4d0df; font-size: 14px; line-height: 1.8;
+    }
+    blockquote small { display: block; margin-top: 9px; color: var(--faint); font: 10px var(--mono); }
+    .endmark { margin-top: 35px; color: var(--faint); font: 10px var(--mono); }
+    footer {
+      min-height: 35px; padding: 9px 16px; display: flex; justify-content: center;
+      align-items: center; background: #303035; border-top: 1px solid #3b3b42;
+      color: #777782; text-align: center; font-size: 11px;
+    }
+    @media (max-width: 620px) {
+      #NavBar { padding: 13px 15px; align-items: flex-start; flex-direction: column; gap: 13px; }
+      #NavBar > div:last-child { width: 100%; justify-content: space-between; gap: 8px; }
+      #NavBar > div:last-child > div { font-size: 11px; }
+      main { width: calc(100% - 38px); padding: 58px 0 75px; }
+      .section { margin-top: 43px; }
+      .file-list li { grid-template-columns: 1fr; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <nav id="NavBar" aria-label="Main navigation">
+    <div class="Username">
+      <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" title="TryHackMe Profile">
+        <img src="./images/image2.png" alt="Systmctl">
+      </a>
+      <div id="NickName">
+        <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer" title="GitHub Profile">
+          <span>- Deathtourism</span>
         </a>
-        <div id="NickName">
-          <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer" title="Github Profile" class="IconLink">
-            <span> - Deathtourism </span>
-          </a>
-        </div>
-      </div>
-      <div>
-        <div id="Home"> <span> ~/Home </span> </div>
-        <div id="About"> <span> ~/About </span></div>
-        <div id="Writeups"> <span> ~/Writeups </span> </div>
-        <div id="Journal"> <span> ~/Journal </span> </div>
       </div>
     </div>
-    <div id="Content">
-      <div>
-        <h1>About Me</h1>
-          <p>
-            ~ Hello! My name is <strong>Systmctl</strong>. I'm an enthusiast of hacking, programming, and cybersecurity. I created this site as a personal space to document and organize my learning journey across these fields that I’m deeply passionate about.
-          </p>
-
-          <p>
-            Here you'll find content focused on CTF (Capture The Flag) challenges - especially detailed writeups and walkthroughs explaining the process, tools, and logic behind each solution. I also maintain a <strong>Journal</strong> section, where I share notes and insights related to security research, development, and technology in general.
-          </p>
-
-          <p>
-            This platform serves both as a personal knowledge base and a learning resource for others who are exploring or growing in the field of cybersecurity and information technology.
-          </p>
-      </div>
-      <div>  
-        <h1>About the Site</h1>
-          <p>
-            ~ The site is divided into two main sections: <strong>Writeups</strong> and <strong>Journal</strong>. Each serves a specific purpose:
-          </p>
-
-          <p>
-            <strong># ~ Writeups</strong>: This section contains writeups of CTF challenges I’ve completed. Each entry aims to explain the reasoning, methodology, and tools used throughout the solving process. While it may evolve in the future, its core goal remains: to document practical problem-solving in infosec.
-          </p>
-
-          <p>
-            <strong># ~ Journal</strong>: This is a technical journal where I log study notes, summaries, and thoughts on various topics - for instance, insights into C/C++, networking, reverse engineering, or exploit development. It’s meant to be concise, practical, and useful both for my own reference and for others who are following along.
-          </p>
-
-          <blockquote class="quote">
-            “Hacking is not about breaking. It's about understanding.”
-          </blockquote>
-      </div>
+    <div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
     </div>
-    <footer> 
-        <span> Hacken bedeutet nicht zu zerstören, sondern zu verstehen. </span>
-    </footer>
-  </body>
-    <script src="../js/index.js" defer></script>
+  </nav>
+
+  <main>
+    <div class="pathline"><b>~</b> / about / readme.md</div>
+    <h1>About me<span class="period">.</span></h1>
+    <p class="lead">
+      Hello, I'm <strong>Deathtourism</strong>, an enthusiast of hacking, programming and cybersecurity.
+      I made this site as a place to keep track of what I'm learning, the things I'm testing
+      and the subjects I keep coming back to.
+    </p>
+
+    <section class="section">
+      <div class="section-head"><span class="section-no">01</span><h2>A little context</h2></div>
+      <p>
+        Most of what I publish comes from hands-on practice: CTF challenges, technical
+        experiments, security research and the occasional problem that takes longer than expected
+        to figure out. I prefer keeping a record of the process instead of just the final result.
+      </p>
+      <p>
+        This is an ongoing learning space, not a finished catalogue. Some notes may grow into
+        longer writeups; others are simply useful things I don't want to forget.
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="section-head"><span class="section-no">02</span><h2>How this site is organized</h2></div>
+      <p>The site is split into two parts. Different formats, same idea: document the work.</p>
+      <ul class="file-list">
+        <li>
+          <span class="file-name">/writeups</span>
+          <span class="file-desc">CTF challenge walkthroughs, including the approach, reasoning, tools and steps involved in reaching a solution.</span>
+        </li>
+        <li>
+          <span class="file-name">/journal</span>
+          <span class="file-desc">Short technical notes, study summaries and references on subjects like C/C++, networking, reverse engineering and exploit development.</span>
+        </li>
+      </ul>
+    </section>
+
+    <blockquote>
+      “Hacking is not about breaking. It's about understanding.”
+      <small>— a reminder of what this is all about</small>
+    </blockquote>
+
+    <div class="endmark">// end of file — more to come.</div>
+  </main>
+
+  <footer>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</footer>
+  <script src="../js/index.js" defer></script>
+</body>
 </html>
-
