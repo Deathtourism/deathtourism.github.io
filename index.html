@@ -1,57 +1,269 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="Deathtourism — personal notes, CTF writeups and technical documentation.">
+  <link rel="icon" href="./images/image1.png" type="image/x-icon">
+  <title>- Deathtourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #9696a2;
+      --faint: #6f707b;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
 
-<html lang="en-us">
-  <head>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-    </style>
-    <meta name=viewport content=width-device-width, initial-scale=1.0>
-    <link rel=icon href=./images/image1.png type=image/x-icon id="1">
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
-    <link rel=stylesheet href=../css/index.css>
-    <title> - Deathtourism </title>
-     <meta charset="UTF-8"> 
-  </head>  
-  <body>
-    <div id="NavBar">
-      <div class="Username">
-        <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" title="TryHackMe Profile">
-          <img src="./images/image2.png" alt="Systmctl">
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #NavBar {
+      min-height: 66px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+    .Username { display: flex; align-items: center; gap: 12px; }
+    .Username img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    #NickName span { font-size: 14px; font-weight: 600; }
+    #NavBar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 34px);
+    }
+    #NavBar > div:last-child > div {
+      color: #d0cfda;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color .18s ease;
+    }
+    #NavBar > div:last-child > div:hover { color: var(--accent); }
+
+    main {
+      width: min(100% - 40px, 690px);
+      margin: auto;
+      padding: 100px 0 112px;
+    }
+    .intro {
+      margin: 0 auto 76px;
+      max-width: 590px;
+    }
+    .pathline {
+      margin-bottom: 23px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .025em;
+    }
+    .pathline .slash { color: var(--accent); }
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 35px);
+      line-height: 1.2;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+    .intro-copy {
+      max-width: 530px;
+      margin: 17px 0 0;
+      color: #b7b7c1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .intro-copy .mark { color: var(--accent); font-family: var(--mono); }
+    .signature {
+      margin-top: 27px;
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+
+    .activity {
+      max-width: 590px;
+      margin: 0 auto;
+    }
+    .activity-block + .activity-block { margin-top: 38px; }
+    .section-title {
+      margin: 0 0 14px;
+      color: #d4d3df;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+    .section-title .hash {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .entry {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 7px 10px;
+      margin-left: 5px;
+      border-left: 1px solid transparent;
+      color: #c4c4cf;
+      font-size: 13px;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .entry:hover {
+      color: #eeeaf9;
+      border-left-color: var(--accent);
+      background: rgba(255,255,255,.025);
+    }
+    .entry small {
+      flex: 0 0 auto;
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+    .all-link {
+      display: inline-block;
+      margin: 10px 0 0 15px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      transition: color .18s ease;
+    }
+    .all-link:hover { color: var(--accent); }
+
+    .bottom-note {
+      max-width: 590px;
+      margin: 66px auto 0;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+    footer {
+      width: 100%;
+      min-height: 35px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #303035;
+      border-top: 1px solid #3b3b42;
+      color: #777782;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      #NavBar {
+        padding: 13px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+      #NavBar > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #NavBar > div:last-child > div { font-size: 11px; }
+      main { width: calc(100% - 38px); padding: 75px 0 82px; }
+      .intro { margin-bottom: 60px; }
+      .bottom-note { flex-direction: column; gap: 8px; }
+      .entry { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="NavBar" aria-label="Main navigation">
+    <div class="Username">
+      <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe profile">
+        <img src="./images/image2.png" alt="Profile">
+      </a>
+      <div id="NickName">
+        <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer">
+          <span>- Deathtourism</span>
         </a>
-        <div id="NickName">
-          <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer" title="Github Profile" class="IconLink">
-            <span> - Deathtourism </span>
-          </a>
-        </div>
-      </div>
-      <div>
-        <div id="Home"> <span> ~/Home </span> </div>
-        <div id="About"> <span> ~/About </span></div>
-        <div id="Writeups"> <span> ~/Writeups </span> </div>
-        <div id="Journal"> <span> ~/Journal </span> </div>
       </div>
     </div>
-    <div id="Content">
-      <div id="RWriteups">
-  <h2>
-    <a href="./writeups.html" title="Go to Writeups page"># ~ Recently Writeups:</a>
-  </h2>
-  <a href="https://systmctl.github.io/writeups.html" target="_blank" rel="noopener noreferrer"> Pickle Rick CTF - TryHackMe</a>
-</div>
+    <div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
+    </div>
+  </nav>
 
-<div id="RJournals"> 
-  <h2>
-    <a href="./journal.html" title="Go to Journal page"># ~ Recently Journals:</a>
-  </h2>
-  <a href="https://systmctl.github.io/kalilinux.html" target="_blank" rel="noopener noreferrer">
-    <span>Kali-Linux - Installation</span>
-  </a>
-</div>
-    </div>
-    <footer> 
-        <span> Hacken bedeutet nicht zu zerstören, sondern zu verstehen. </span>
-    </footer>
-  </body>
+  <main>
+    <section class="intro">
+      <div class="pathline"><span class="slash">~</span> / home / index</div>
+      <h1>Deathtourism<span style="color:var(--accent)">.</span></h1>
+      <p class="intro-copy">
+        <span class="mark">~</span> A personal space for documenting things I learn, break down
+        and try to understand. Mostly cybersecurity, CTFs, systems and whatever else
+        ends up being worth keeping.
+      </p>
+      <div class="signature">[ no roadmap. just curiosity and documentation. ]</div>
+    </section>
+
+    <section class="activity" aria-label="Recent activity">
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Recently Writeups:</h2>
+        <a class="entry" href="./writeups.html">
+          <span>Pickle Rick CTF - TryHackMe</span>
+          <small>CTF / BEGINNER ↗</small>
+        </a>
+        <a class="all-link" href="./writeups.html">view all writeups →</a>
+      </div>
+
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Recently Journals:</h2>
+        <a class="entry" href="./journal.html">
+          <span>Kali-Linux - Installation</span>
+          <small>LINUX / NOTES ↗</small>
+        </a>
+        <a class="all-link" href="./journal.html">view journal →</a>
+      </div>
+
+      <div class="bottom-note">
+        <span>currently documenting: /security /systems /research</span>
+        <span>last known state: learning_</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</footer>
   <script src="../js/index.js" defer></script>
+</body>
 </html>
-
