@@ -1,23 +1,20 @@
+const siteRoot = "https://deathtourism.github.io/";
 
 const pages = {
   Home: "index.html",
   About: "about.html",
   Writeups: "writeups.html",
-  Journal: "journal.html",
+  Journal: "journal.html"
 };
 
-const currentPath = window.location.pathname;
-const insideContents = currentPath.toLowerCase().includes("/contents/");
-const basePath = insideContents
-  ? currentPath.substring(0, currentPath.toLowerCase().indexOf("/contents/")) + "/"
-  : currentPath.substring(0, currentPath.lastIndexOf("/") + 1);
-
-for (const [id, page] of Object.entries(pages)) {
+Object.entries(pages).forEach(([id, page]) => {
   const item = document.getElementById(id);
 
   if (item) {
+    item.style.cursor = "pointer";
+
     item.addEventListener("click", () => {
-      window.location.href = basePath + page;
+      window.location.href = new URL(page, siteRoot).href;
     });
   }
-}
+});
