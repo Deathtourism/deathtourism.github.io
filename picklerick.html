@@ -194,6 +194,52 @@
       gap: 9px;
     }
   }
+
+    #NavBar {
+  min-height: 66px;
+  padding: 0 18px;
+  gap: 24px;
+  background: #242427;
+  border-bottom: 1px solid #39393f;
+  box-shadow: none;
+}
+
+#NavBar .Username {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#NavBar img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+#NickName span {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#NavBar > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.5vw, 34px);
+}
+
+#NavBar > div:last-child > div {
+  padding: 0;
+  color: #d0cfda;
+  font-size: 13px;
+}
+
+#NavBar > div:last-child > div:hover {
+  padding: 0;
+  background: transparent;
+  color: #b7a4df;
+  border-radius: 0;
+  transform: none;
+}
 </style>
 
 
