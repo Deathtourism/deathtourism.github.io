@@ -1,141 +1,592 @@
+
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<html lang="en-us">
-  <head>
-    <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-      #Content img {
-      display: block;
-      margin: 20px auto;
-      max-width: 100%;
-      height: auto;
+  <link rel="icon" href="./images/image1.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
+  <link rel="stylesheet" href="../css/index.css">
+
+  <title>Pickle Rick CTF — Deathtourism</title>
+
+<style>
+  .writeup-page {
+    width: min(100% - 40px, 690px);
+    max-width: none;
+    margin: 0 auto;
+    padding: 85px 0 100px;
+    color: var(--text, #d7d8e2);
+    line-height: 1.8;
+  }
+
+  .writeup-page .breadcrumb {
+    margin-bottom: 23px;
+    color: var(--muted, #9696a2);
+    font: 11px var(--mono, "IBM Plex Mono", monospace);
+    letter-spacing: .025em;
+  }
+
+  .writeup-page h1 {
+    margin: 0;
+    font-size: clamp(27px, 4vw, 35px);
+    line-height: 1.2;
+    letter-spacing: -.055em;
+    font-weight: 600;
+  }
+
+  .writeup-page .subtitle {
+    max-width: 530px;
+    margin: 17px 0 28px;
+    color: #b7b7c1;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .writeup-page .writeup-cover,
+  .writeup-page figure img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, .07);
+    border-radius: 6px;
+    background: #242427;
+  }
+
+  .writeup-page .writeup-cover {
+    margin: 12px 0 25px;
+  }
+
+  .writeup-page figure {
+    margin: 24px 0 30px;
+  }
+
+  .writeup-page figcaption {
+    margin-top: 9px;
+    color: var(--faint, #6f707b);
+    text-align: center;
+    font: 10px var(--mono, "IBM Plex Mono", monospace);
+  }
+
+  .writeup-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 25px 0 35px;
+    padding: 16px 0;
+    border-top: 1px solid #39393f;
+    border-bottom: 1px solid #39393f;
+    color: var(--muted, #9696a2);
+    font: 11px var(--mono, "IBM Plex Mono", monospace);
+  }
+
+  .writeup-meta strong {
+    color: #d7d8e2;
+    font-weight: 500;
+  }
+
+  .writeup-page a {
+    color: var(--accent, #b7a4df);
+    text-decoration: none;
+    transition: color .18s ease;
+  }
+
+  .writeup-page a:hover {
+    color: #ded0ff;
+  }
+
+  .writeup-page .section {
+    margin-top: 48px;
+  }
+
+  .writeup-page h2 {
+    margin: 0 0 18px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid #39393f;
+    color: #d4d3df;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.4px;
+  }
+
+  .writeup-page h2 .number {
+    margin-right: 12px;
+    color: var(--accent, #b7a4df);
+    font: 11px var(--mono, "IBM Plex Mono", monospace);
+  }
+
+  .writeup-page h3 {
+    margin: 28px 0 12px;
+    color: #d7d8e2;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .writeup-page p {
+    margin: 14px 0;
+    color: #b7b7c1;
+    font-size: 13px;
+  }
+
+  .writeup-page code {
+    padding: 2px 6px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, .05);
+    color: var(--accent, #b7a4df);
+    font: 12px var(--mono, "IBM Plex Mono", monospace);
+  }
+
+  .writeup-page pre {
+    overflow-x: auto;
+    margin: 18px 0;
+    padding: 16px;
+    border: 1px solid #39393f;
+    border-radius: 5px;
+    background: #242427;
+  }
+
+  .writeup-page pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #d7d8e2;
+  }
+
+  .writeup-page .note {
+    margin: 22px 0;
+    padding: 12px 17px;
+    border-left: 2px solid var(--accent, #b7a4df);
+    background: rgba(255, 255, 255, .03);
+    color: #b7b7c1;
+    font-size: 12px;
+  }
+
+  .writeup-page .flag {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0;
+    padding: 13px 15px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, .03);
+    font-size: 12px;
+  }
+
+  .writeup-page .flag-label {
+    color: var(--accent, #b7a4df);
+    font: 10px var(--mono, "IBM Plex Mono", monospace);
+    white-space: nowrap;
+  }
+
+  .writeup-page .flag-value {
+    color: #d7d8e2;
+    font-family: var(--mono, "IBM Plex Mono", monospace);
+  }
+
+  .writeup-page .badge-area {
+    margin-top: 50px;
+    padding: 25px 0;
+    border-top: 1px solid #39393f;
+    text-align: center;
+  }
+
+  .writeup-page .badge-area img {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    margin: 0 auto;
+  }
+
+  .writeup-page .end-note {
+    margin-top: 18px;
+    color: var(--faint, #6f707b);
+    text-align: center;
+    font: 10px var(--mono, "IBM Plex Mono", monospace);
+  }
+
+  @media (max-width: 620px) {
+    .writeup-page {
+      width: calc(100% - 38px);
+      padding: 75px 0 82px;
     }
-    </style>
-    <meta name=viewport content=width-device-width, initial-scale=1.0>
-    <link rel=icon href=./images/image1.png type=image/x-icon id="1">
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
-    <link rel=stylesheet href=../css/index.css>
-    <title> - Exa </title>
-     <meta charset="UTF-8"> 
-  </head>  
-  <body>
-    <div id="NavBar">
-      <div class="Username">
-        <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" title="TryHackMe Profile">
-          <img src="./images/image2.png" alt="Systmctl">
+
+    .writeup-page h1 {
+      font-size: 27px;
+    }
+
+    .writeup-meta {
+      gap: 10px 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .writeup-page a {
+      transition: none;
+    }
+  }
+</style>
+
+
+</head>
+
+<body>
+
+  <div id="NavBar">
+    <div class="Username">
+      <a href="https://tryhackme.com/p/Deathtourism"
+         target="_blank"
+         rel="noopener noreferrer"
+         title="TryHackMe Profile">
+        <img src="./images/image2.png" alt="Deathtourism">
+      </a>
+
+      <div id="NickName">
+        <a href="https://github.com/Deathtourism"
+           target="_blank"
+           rel="noopener noreferrer"
+           title="GitHub Profile"
+           class="IconLink">
+          <span> - Deathtourism </span>
         </a>
-            <div id="NickName">
-              <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer" title="Github Profile" class="IconLink">
-            <span> - Exa </span>
-          </a>
-        </div>
-      </div>
-      <div>
-        <div id="Home"> <span> ~/Home </span> </div>
-        <div id="About"> <span> ~/About </span></div>
-        <div id="Writeups"> <span> ~/Writeups </span> </div>
-        <div id="Journal"> <span> ~/Journal </span> </div>
       </div>
     </div>
-    <div id="Content">
-      <div>
-        <div>
-  <h1 id="systmctl-writeup-walkthrough-pickle-rick-ctf-tryhackme">Systmctl - Writeup/Walkthrough: Pickle Rick CTF | TryHackMe</h1>
-  <p><img src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg" alt="CTF Cover"></p>
-  <blockquote>
-    <p><strong>Date:</strong> <em>29/05/2025</em>  
-    <strong>Difficulty:</strong> <em>Beginner</em>  
-    <strong>Room Link:</strong> <em><a href="https://tryhackme.com/room/picklerick">Pickle Rick CTF</a></em>  
-    <strong>My TryHackMe Profile:</strong> <em><a href="https://tryhackme.com/p/systmctl">Systmctl</a></em></p>
-  </blockquote>
-  <hr>
-  <p><img src="https://tryhackme-badges.s3.amazonaws.com/systmctl.png" alt="Badge"></p>
 
-  <h3>Hello! I'm <strong>Systmctl</strong>. In this writeup, I’ll walk you through the Pickle Rick CTF — a beginner-friendly and entertaining challenge based on the Rick and Morty series.</h3>
-  <h3>My goal is to contribute directly to the hacking community by sharing detailed walkthroughs and writeups of the challenges I complete. I hope this content helps others who are learning or looking to improve their skills.</h3>
-  <hr>
-
-  <p><strong><em>Alright, let’s get started! We’ll begin by launching the machine, wait a couple of minutes for it to boot up, and then jump right into the challenge.</em></strong></p>
-
-  <p>With the machine up and running, I’d like to provide some context. Since this is an easy CTF, I believe most readers of this writeup are beginners.</p>
-
-  <p>In general, when tackling web application hacking or CTF challenges, we follow common exploration patterns. For instance, when you find an IP address hosting a website (i.e., HTTP port is open), the very first step is usually to view the page source.</p>
-
-  <p>This is important because developers often leave comments or hints in the HTML source code, which can be useful during the reconnaissance phase.</p>
-
-  <p><img src="https://hackmd.io/_uploads/H19RUz8zxg.png" alt="View Source"></p>
-  <p><strong>As shown, we found a very important piece of information: a username. This suggests there’s likely a login page. While the username might be for SSH or something else, it’s more commonly related to a site login. This saves time — if we find a login page, we won’t need to brute-force usernames, as we already have one.</strong></p>
-
-  <hr>
-
-  <p><strong>Now, we move on to directory enumeration. We use tools that send requests to the website, checking for directories and returning status codes like “200 – Page exists.”</strong></p>
-  <p><img src="https://hackmd.io/_uploads/r1hiOzUMle.png" alt="FFUF Scan"></p>
-  <p><strong>We found several directories, but one stood out: robots.txt. This file guides search engines on what to index. Sometimes it contains useful info, so it’s worth checking.</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/rkKKYGIGxx.png" alt="robots.txt"></p>
-  <p><strong>We found one of Rick’s iconic phrases — pretty funny. More importantly, we likely have a password!</strong></p>
-  <p><strong>Username:</strong> <em>R1ckRul3s</em>  
-  <strong>Potential Password:</strong> <em>Wubbalubbadubdub</em></p>
-
-  <p>Other directories mostly contained images or irrelevant content. I also checked image metadata using `exiftool`, but nothing interesting came up, so I’ll skip that part here.</p>
-
-  <p><img src="https://hackmd.io/_uploads/rkrn6GIfgl.png" alt="Directory List"></p>
-
-  <h2><strong>BINGO!</strong> A second scan using a larger and more precise wordlist revealed a directory called <code>login.php</code> — confirming the presence of a login page.</h2>
-
-  <p><img src="https://hackmd.io/_uploads/Hk_MAfUMgx.png" alt="Login Found"></p>
-  <p><strong>Now that we’ve accessed the login page, let’s try logging in using the credentials we discovered.</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/S17uRMLfgl.png" alt="Login Success"></p>
-  <p><strong>BINGO again! We’re in!  
-  This is a major step — gaining login access is often a turning point in both CTFs and real-world pentesting.</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/ry5V1mLGlg.png" alt="ls Output"></p>
-  <p><strong>A simple <code>ls</code> command revealed site directories — and the first flag. Let’s grab it.</strong></p>
-  <p><strong>First Flag:</strong> <em>mr. meeseek hair</em></p>
-
-  <p><strong>Now that we have a terminal of sorts, let’s escalate access using a reverse shell. This will give us more control over the machine.</strong></p>
-
-  <p><strong>First, let’s start a Netcat listener:</strong></p>
-  <p><em>nc -lvnp 1337</em></p>
-  <p><strong>This listens on port 1337 for the reverse shell connection.</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/ryB7WmIMlx.png" alt="Netcat Listening"></p>
-  <hr>
-
-  <p>Now we use the reverse shell to connect back to our machine.</p>
-
-  <p><img src="https://hackmd.io/_uploads/HJMhGQLMlx.png" alt="Reverse Shell Connected"></p>
-  <p><strong>We gained shell access. Now we can begin post-exploitation enumeration.</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/BJY_mXIfge.png" alt="User Folder"></p>
-  <p>Inside <code>/home</code>, we found a directory named <code>rick</code>. Let’s explore it.</p>
-
-  <p><img src="https://hackmd.io/_uploads/HktzVQLfll.png" alt="Second Flag Directory"></p>
-  <p><strong>We found the second flag! Let’s open and capture it.</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/SJFKV78fle.png" alt="Second Flag"></p>
-  <p><strong>Second Flag:</strong> <em>1 jerry tear</em></p>
-
-  <p><img src="https://hackmd.io/_uploads/HktfHXIzel.png" alt="sudo su"></p>
-  <p><strong>Using <code>sudo su</code>, we gained root. Time to search for the final flag!</strong></p>
-
-  <p><img src="https://hackmd.io/_uploads/r1z5BQ8Gxl.png" alt="Third Flag Directory"></p>
-  <p><strong>Inside <code>/root</code>, we found the third and final flag!</strong></p>
-  <p><strong>Third Flag:</strong> <em>fleeb juice</em></p>
-
-  <p><img src="https://hackmd.io/_uploads/SJfbUmUfel.png" alt="CTF Complete"></p>
-  <p><img src="https://tryhackme-badges.s3.amazonaws.com/systmctl.png" alt="Badge"></p>
-</div>
-        </div>
-<div id="WriteupViewer"></div>
-      </div>
+    <div>
+      <div id="Home"><span> ~/Home </span></div>
+      <div id="About"><span> ~/About </span></div>
+      <div id="Writeups"><span> ~/Writeups </span></div>
+      <div id="Journal"><span> ~/Journal </span></div>
     </div>
-    <footer> 
-        <span> Hacken bedeutet nicht zu zerstören, sondern zu verstehen. </span>
-        <span> @Copyright Systmctl since 2025. </span>
-    </footer>
-  </body>
-    <script src="../js/index.js" defer></script>
+  </div>
+
+  <main id="Content">
+
+    <article class="writeup-page">
+
+      <div class="breadcrumb">~ / writeups / tryhackme / pickle-rick</div>
+
+      <h1>Pickle Rick CTF.</h1>
+
+      <p class="subtitle">
+        A walkthrough of the Pickle Rick challenge on TryHackMe,
+        covering reconnaissance, web enumeration and privilege escalation.
+      </p>
+
+      <figure>
+        <img class="writeup-cover"
+             src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg"
+             alt="Pickle Rick CTF Cover">
+        <figcaption>TRYHACKME / PICKLE RICK</figcaption>
+      </figure>
+
+      <div class="writeup-meta">
+        <span><strong>DATE</strong> / 29.05.2025</span>
+        <span><strong>DIFFICULTY</strong> / BEGINNER</span>
+        <span><strong>PLATFORM</strong> / TRYHACKME</span>
+        <span>
+          <strong>ROOM</strong> /
+          <a href="https://tryhackme.com/room/picklerick"
+             target="_blank"
+             rel="noopener noreferrer">Pickle Rick ↗</a>
+        </span>
+      </div>
+
+      <section class="section">
+        <h2><span class="number">00</span> Introduction</h2>
+
+        <p>
+          In this writeup, I'll walk through the Pickle Rick CTF,
+          a beginner-friendly challenge based on the Rick and Morty series.
+        </p>
+
+        <p>
+          The goal is to document the process, the techniques used and
+          the discoveries made along the way. Hopefully, this walkthrough
+          can also help others who are getting started with CTF challenges.
+        </p>
+
+        <p>
+          Let's get started. After launching the machine and waiting
+          for it to boot, we can begin exploring the target.
+        </p>
+
+        <p>
+          Since this is an easy CTF, I'll keep the explanations focused
+          on the fundamentals. When approaching web application challenges,
+          one of the first things worth checking is the page source.
+        </p>
+
+        <p>
+          Developers sometimes leave comments or other useful hints
+          inside HTML, making source inspection a good starting point
+          during reconnaissance.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/H19RUz8zxg.png"
+               alt="View Source">
+          <figcaption>01 / PAGE SOURCE INSPECTION</figcaption>
+        </figure>
+
+        <p>
+          The source reveals an interesting piece of information:
+          a username. This suggests there may be a login page somewhere
+          on the machine.
+        </p>
+
+        <p>
+          It could potentially be related to SSH or another service,
+          but a website login is a reasonable place to investigate first.
+          Having a username already available can save time during
+          enumeration.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2><span class="number">01</span> Reconnaissance</h2>
+
+        <p>
+          Next comes directory enumeration. Tools such as FFUF can
+          send requests to the web server using a wordlist, helping
+          identify accessible paths and resources.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/r1hiOzUMle.png"
+               alt="FFUF Scan">
+          <figcaption>02 / DIRECTORY ENUMERATION</figcaption>
+        </figure>
+
+        <p>
+          Several directories were discovered, but one entry stood out:
+          <code>robots.txt</code>.
+        </p>
+
+        <p>
+          This file is normally used to provide crawling instructions
+          to search engines. However, it can occasionally expose
+          interesting paths or information worth investigating.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/rkKKYGIGxx.png"
+               alt="robots.txt">
+          <figcaption>03 / ROBOTS.TXT</figcaption>
+        </figure>
+
+        <p>
+          Inside, we find one of Rick's iconic phrases.
+          More importantly, it appears to be a potential password.
+        </p>
+
+        <div class="note">
+          Credentials discovered during enumeration:
+          <br><br>
+          Username: <code>R1ckRul3s</code>
+          <br>
+          Potential password: <code>Wubbalubbadubdub</code>
+        </div>
+
+        <p>
+          Most of the other directories contained images or irrelevant
+          resources. I also checked image metadata using
+          <code>exiftool</code>, but nothing interesting came up,
+          so I'll skip that part here.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/rkrn6GIfgl.png"
+               alt="Directory List">
+          <figcaption>04 / DISCOVERED DIRECTORIES</figcaption>
+        </figure>
+
+        <p>
+          A second scan, using a larger and more precise wordlist,
+          revealed a path called <code>login.php</code>.
+          We now have a login page to investigate.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/Hk_MAfUMgx.png"
+               alt="Login Found">
+          <figcaption>05 / LOGIN PAGE DISCOVERED</figcaption>
+        </figure>
+
+        <p>
+          With the credentials collected earlier, we can now
+          test access to the application.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/S17uRMLfgl.png"
+               alt="Login Success">
+          <figcaption>06 / SUCCESSFUL LOGIN</figcaption>
+        </figure>
+
+        <p>
+          Access granted. This is an important step in the challenge:
+          we now have access to the application's command interface
+          and can continue exploring the machine.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2><span class="number">02</span> Initial Access</h2>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/ry5V1mLGlg.png"
+               alt="ls Output">
+          <figcaption>07 / APPLICATION DIRECTORY</figcaption>
+        </figure>
+
+        <p>
+          A simple <code>ls</code> command reveals the files
+          and directories available to us.
+          We also find the first ingredient.
+        </p>
+
+        <div class="flag">
+          <span class="flag-label">FLAG 01</span>
+          <span class="flag-value">mr. meeseek hair</span>
+        </div>
+
+        <p>
+          Now that we have a terminal-like interface, the next step
+          is to establish a reverse shell. This provides a more
+          convenient way to interact with the machine.
+        </p>
+
+        <p>First, start a Netcat listener:</p>
+
+        <pre><code>nc -lvnp 1337</code></pre>
+
+        <p>
+          The listener waits for an incoming connection on port 1337.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/ryB7WmIMlx.png"
+               alt="Netcat Listening">
+          <figcaption>08 / NETCAT LISTENER</figcaption>
+        </figure>
+
+        <p>
+          With the listener running, we use the reverse shell
+          to establish a connection back to our machine.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/HJMhGQLMlx.png"
+               alt="Reverse Shell Connected">
+          <figcaption>09 / REVERSE SHELL CONNECTION</figcaption>
+        </figure>
+
+        <p>
+          We now have shell access. From here, we can continue
+          with post-exploitation enumeration.
+        </p>
+      </section>
+
+      <section class="section">
+        <h2><span class="number">03</span> Privilege Escalation</h2>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/BJY_mXIfge.png"
+               alt="User Folder">
+          <figcaption>10 / HOME DIRECTORY</figcaption>
+        </figure>
+
+        <p>
+          Inside <code>/home</code>, we find a directory named
+          <code>rick</code>. Let's take a closer look.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/HktzVQLfll.png"
+               alt="Second Flag Directory">
+          <figcaption>11 / RICK'S DIRECTORY</figcaption>
+        </figure>
+
+        <p>
+          Another ingredient found. This is the second flag
+          of the challenge.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/SJFKV78fle.png"
+               alt="Second Flag">
+          <figcaption>12 / SECOND FLAG</figcaption>
+        </figure>
+
+        <div class="flag">
+          <span class="flag-label">FLAG 02</span>
+          <span class="flag-value">1 jerry tear</span>
+        </div>
+
+        <p>
+          The next step is checking the available privileges.
+          Using <code>sudo su</code>, we were able to obtain
+          root access on the machine.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/HktfHXIzel.png"
+               alt="sudo su">
+          <figcaption>13 / ROOT ACCESS</figcaption>
+        </figure>
+
+        <p>
+          With root privileges, we can finally inspect
+          the root directory and look for the last ingredient.
+        </p>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/r1z5BQ8Gxl.png"
+               alt="Third Flag Directory">
+          <figcaption>14 / ROOT DIRECTORY</figcaption>
+        </figure>
+
+        <p>
+          There it is. The third and final flag completes
+          the Pickle Rick challenge.
+        </p>
+
+        <div class="flag">
+          <span class="flag-label">FLAG 03</span>
+          <span class="flag-value">fleeb juice</span>
+        </div>
+
+        <figure>
+          <img src="https://hackmd.io/_uploads/SJfbUmUfel.png"
+               alt="CTF Complete">
+          <figcaption>15 / CHALLENGE COMPLETED</figcaption>
+        </figure>
+      </section>
+
+      <section class="badge-area">
+        <img src="https://tryhackme-badges.s3.amazonaws.com/Deathtourism.png"
+             alt="TryHackMe Badge">
+        <p class="end-note">
+          // end of writeup — more challenges to come.
+        </p>
+      </section>
+
+    </article>
+
+    <div id="WriteupViewer"></div>
+
+  </main>
+
+  <footer>
+    <span>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</span>
+    <span>@Copyright Deathtourism since 2025.</span>
+  </footer>
+
+  <script src="../js/index.js" defer></script>
+
+</body>
 </html>
-
