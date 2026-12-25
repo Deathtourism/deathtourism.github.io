@@ -249,6 +249,228 @@
     min-width: 28px !important;
   }
 }
+
+  
+/* ===== Page-specific layout overrides ===== */
+
+#NavBar {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0.4rem 1rem !important;
+    box-sizing: border-box !important;
+}
+
+#NavBar img {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+#NavBar .Username {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#NavBar #NickName {
+    font-size: inherit !important;
+}
+
+#NavBar #NickName span {
+    font-size: 0.9vw !important;
+}
+
+#NavBar > div:last-child {
+    display: flex !important;
+    align-items: center !important;
+}
+
+#NavBar > div:last-child > div {
+    padding: 1em !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    background: transparent !important;
+}
+
+#NavBar > div:last-child > div:hover {
+    border-radius: 999px !important;
+    background-color: var(--cor-hover) !important;
+    transform: scale(1.05) !important;
+}
+
+#NavBar > div:last-child span {
+    font-size: 0.9vw !important;
+}
+
+#NavBar #NickName a:hover {
+    background: transparent !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+
+#Content {
+    display: block !important;
+    flex: 1 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: linear-gradient(to bottom, var(--cor2), var(--cor1) 50%) !important;
+}
+
+#Content > div {
+    display: block !important;
+    width: 100% !important;
+}
+
+#Content .writeup-page {
+    width: auto !important;
+}
+
+#Content a:hover {
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    transform: none !important;
+}
+
+#Content .writeup-meta a:hover {
+    color: #ded0ff !important;
+    text-decoration: underline !important;
+}
+
+footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    height: 4vh !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: var(--cor2) !important;
+    justify-content: space-around !important;
+    border: none !important;
+}
+
+footer span {
+    font-size: 0.8vw !important;
+}
+
+
+/* ===== Page-specific layout overrides ===== */
+
+#NavBar {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0.4rem 1rem !important;
+    box-sizing: border-box !important;
+}
+
+#NavBar img {
+    width: 35px !important;
+    height: 35px !important;
+    min-width: 35px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+}
+
+#NavBar .Username {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+}
+
+#NavBar #NickName {
+    font-size: inherit !important;
+}
+
+#NavBar #NickName span {
+    font-size: 0.9vw !important;
+}
+
+#NavBar > div:last-child {
+    display: flex !important;
+    align-items: center !important;
+}
+
+#NavBar > div:last-child > div {
+    padding: 1em !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    background: transparent !important;
+}
+
+#NavBar > div:last-child > div:hover {
+    border-radius: 999px !important;
+    background-color: var(--cor-hover) !important;
+    transform: scale(1.05) !important;
+}
+
+#NavBar > div:last-child span {
+    font-size: 0.9vw !important;
+}
+
+#NavBar #NickName a:hover {
+    background: transparent !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+
+#Content {
+    display: block !important;
+    flex: 1 0 auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: linear-gradient(to bottom, var(--cor2), var(--cor1) 50%) !important;
+}
+
+#Content > div {
+    display: block !important;
+    width: 100% !important;
+}
+
+#Content .writeup-page {
+    width: auto !important;
+}
+
+#Content a:hover {
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    transform: none !important;
+}
+
+#Content .writeup-meta a:hover {
+    color: #ded0ff !important;
+    text-decoration: underline !important;
+}
+
+footer {
+    position: fixed !important;
+    bottom: 0 !important;
+    height: 4vh !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    background: var(--cor2) !important;
+    justify-content: space-around !important;
+    border: none !important;
+}
+
+footer span {
+    font-size: 0.8vw !important;
+}
+
+@media (max-width: 768px) {
+    #NavBar span,
+    footer span {
+        font-size: 0.9rem !important;
+    }
+
+    #Content .writeup-page {
+        width: auto !important;
+    }
+}
+
 </style>
 
 
