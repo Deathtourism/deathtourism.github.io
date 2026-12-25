@@ -1,8 +1,15 @@
+
+const insideContents = window.location.pathname
+  .toLowerCase()
+  .includes("/contents/");
+
+const root = insideContents ? "../" : "./";
+
 const pages = {
-  Home: "../index.html",
-  About: "../about.html",
-  Writeups: "../writeups.html",
-  Journal: "../journal.html",
+  Home: `${root}index.html`,
+  About: `${root}about.html`,
+  Writeups: `${root}writeups.html`,
+  Journal: `${root}Journal.html`,
 };
 
 for (const [id, path] of Object.entries(pages)) {
@@ -10,15 +17,7 @@ for (const [id, path] of Object.entries(pages)) {
 
   if (item) {
     item.addEventListener("click", () => {
-      const isInsideContents = window.location.pathname
-        .toLowerCase()
-        .includes("/contents/");
-
-      const destination = isInsideContents
-        ? path
-        : path.replace("../", "./");
-
-      window.location.href = new URL(destination, document.baseURI).href;
+      window.location.href = new URL(path, document.baseURI).href;
     });
   }
 }
