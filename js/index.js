@@ -2,7 +2,7 @@ const pages = {
   Home: "../index.html",
   About: "../about.html",
   Writeups: "../writeups.html",
-  Journal: "../Journal.html",
+  Journal: "../journal.html",
 };
 
 for (const [id, path] of Object.entries(pages)) {
