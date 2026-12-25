@@ -13,6 +13,190 @@
 
 </head>
 
+  <style>
+  #Content:has(.writeup-page) {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 76px 20px 90px;
+  }
+
+  #Content .writeup-page {
+    display: block;
+    width: min(100%, 690px);
+    margin: 0 auto;
+    color: #CECFE5;
+  }
+
+  .writeup-page .breadcrumb,
+  .writeup-page figcaption,
+  .writeup-page .writeup-meta,
+  .writeup-page .end-note {
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  .writeup-page .breadcrumb {
+    margin-bottom: 23px;
+    color: #9696a2;
+    font-size: 11px;
+  }
+
+  .writeup-page h1 {
+    margin: 0;
+    color: #d7d8e2;
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 600;
+    letter-spacing: -.055em;
+  }
+
+  .writeup-page .subtitle {
+    margin: 17px 0 28px;
+    color: #b7b7c1;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .writeup-page figure {
+    margin: 28px 0;
+  }
+
+  .writeup-page figure img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .writeup-page figure .writeup-cover {
+    width: min(100%, 440px);
+  }
+
+  .writeup-page figcaption {
+    margin-top: 9px;
+    color: #6f707b;
+    font-size: 10px;
+  }
+
+  .writeup-page .writeup-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 28px 0 48px;
+    padding: 15px 0;
+    border-top: 1px solid rgba(255,255,255,.07);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+    color: #9696a2;
+    font-size: 10px;
+  }
+
+  .writeup-page .writeup-meta strong {
+    color: #6f707b;
+    font-weight: 500;
+  }
+
+  .writeup-page .section {
+    display: block;
+    margin: 0 0 52px;
+  }
+
+  .writeup-page .section h2 {
+    margin: 0 0 18px;
+    color: #d4d3df;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .writeup-page .number {
+    margin-right: 8px;
+    color: #b7a4df;
+    font: 13px "IBM Plex Mono", monospace;
+  }
+
+  .writeup-page .section p {
+    margin: 0 0 17px;
+    color: #c4c4cf;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .writeup-page code,
+  .writeup-page pre {
+    font-family: "IBM Plex Mono", monospace;
+  }
+
+  .writeup-page code {
+    color: #d4c5f2;
+  }
+
+  .writeup-page pre {
+    overflow-x: auto;
+    padding: 15px 17px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 4px;
+    background: #242427;
+    color: #d7d8e2;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .writeup-page .note,
+  .writeup-page .flag {
+    margin: 22px 0;
+    padding: 15px 17px;
+    border-left: 2px solid #b7a4df;
+    background: rgba(255,255,255,.025);
+    color: #c4c4cf;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .writeup-page .flag {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .writeup-page .flag-label {
+    color: #b7a4df;
+    font: 10px "IBM Plex Mono", monospace;
+  }
+
+  .writeup-page .badge-area {
+    display: block;
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.07);
+    text-align: center;
+  }
+
+  .writeup-page .badge-area img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .writeup-page .end-note {
+    color: #6f707b;
+    font-size: 10px;
+  }
+
+  #Content .writeup-page a:hover {
+    padding: 0;
+    transform: none;
+  }
+
+  @media (max-width: 620px) {
+    #Content:has(.writeup-page) {
+      padding: 55px 19px 75px;
+    }
+
+    .writeup-page .writeup-meta {
+      flex-direction: column;
+      gap: 9px;
+    }
+  }
+</style>
+
+
 <body>
 
   <div id="NavBar">
