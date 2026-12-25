@@ -1,270 +1,699 @@
+
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="A beginner-friendly guide to installing Kali Linux in VirtualBox.">
 
-<html lang="en-us">
-  <head>
-    <meta name=viewport content=width-device-width, initial-scale=1.0>
-    <link rel=icon href=./images/image1.png type=image/x-icon id="1">
-    <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
-    <link rel=stylesheet href=../css/index.css>
-    <title> - Exa </title>
-     <meta charset="UTF-8"> 
-  </head>  
-  <body>
-    <div id="NavBar">
-      <div class="Username">
-        <a href="https://tryhackme.com/p/Systmctl" target="_blank" rel="noopener noreferrer" title="TryHackMe Profile">
-          <img src="./images/image2.png" alt="Systmctl">
+  <link rel="icon" href="../images/image1.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Kali Linux Installation / Deathtourism</title>
+
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #9696a2;
+      --faint: #6f707b;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #NavBar {
+      min-height: 66px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+
+    .Username {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .Username img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    #NickName span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #NavBar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 34px);
+    }
+
+    #NavBar > div:last-child > div {
+      color: #d0cfda;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color .18s ease;
+    }
+
+    #NavBar > div:last-child > div:hover {
+      color: var(--accent);
+    }
+
+    main {
+      width: min(100% - 40px, 760px);
+      margin: 0 auto;
+      padding: 76px 0 100px;
+      flex: 1;
+    }
+
+    .pathline {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .025em;
+    }
+
+    .pathline .slash {
+      color: var(--accent);
+    }
+
+    .article-header {
+      margin-bottom: 38px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .article-description {
+      max-width: 570px;
+      margin: 15px 0 24px;
+      color: #b7b7c1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .meta-item {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 5px;
+      color: var(--muted);
+      font: 10px var(--mono);
+    }
+
+    .meta-item strong {
+      margin-right: 5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .cover {
+      margin: 0 0 38px;
+    }
+
+    .cover img {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 8px;
+    }
+
+    .article-content {
+      color: #c2c2cc;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .article-content p {
+      margin: 0 0 19px;
+    }
+
+    .article-content strong {
+      color: #dedde7;
+      font-weight: 600;
+    }
+
+    .article-content em {
+      color: #c5c4ce;
+    }
+
+    .article-content a {
+      color: var(--accent);
+      border-bottom: 1px solid rgba(183, 164, 223, .35);
+      transition: border-color .18s ease, color .18s ease;
+    }
+
+    .article-content a:hover {
+      color: #d2c3f3;
+      border-color: var(--accent);
+    }
+
+    .article-content h2 {
+      margin: 48px 0 18px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+
+    .article-content h2 span {
+      margin-right: 9px;
+      color: var(--accent);
+      font: 12px var(--mono);
+    }
+
+    .article-content h3 {
+      margin: 25px 0 15px;
+      color: #dedde7;
+      font-size: 14px;
+      line-height: 1.8;
+      font-weight: 600;
+    }
+
+    .article-content figure {
+      margin: 25px 0 30px;
+    }
+
+    .article-content figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .article-content figcaption {
+      margin-top: 9px;
+      color: var(--faint);
+      font: 10px var(--mono);
+      text-align: center;
+    }
+
+    .article-content blockquote {
+      margin: 22px 0;
+      padding: 14px 18px;
+      border-left: 2px solid var(--accent);
+      background: rgba(255, 255, 255, .025);
+      color: #c5c4ce;
+    }
+
+    .article-content blockquote p:last-child {
+      margin-bottom: 0;
+    }
+
+    .article-content ul {
+      margin: 15px 0 22px;
+      padding: 15px 20px 15px 38px;
+      border: 1px solid rgba(255, 255, 255, .07);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .article-content li {
+      padding: 3px 0;
+    }
+
+    .article-content hr {
+      height: 1px;
+      margin: 42px 0;
+      border: 0;
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .article-end {
+      margin-top: 55px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+
+    footer {
+      width: 100%;
+      min-height: 35px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #303035;
+      border-top: 1px solid #3b3b42;
+      color: #777782;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      #NavBar {
+        padding: 13px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      #NavBar > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      #NavBar > div:last-child > div {
+        font-size: 11px;
+      }
+
+      main {
+        width: calc(100% - 38px);
+        padding: 60px 0 75px;
+      }
+
+      .article-header {
+        margin-bottom: 28px;
+      }
+
+      .cover img {
+        max-height: 250px;
+      }
+
+      .article-content h2 {
+        margin-top: 38px;
+      }
+
+      .article-content figure {
+        margin: 20px 0 25px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav id="NavBar" aria-label="Main navigation">
+    <div class="Username">
+      <a
+        href="https://tryhackme.com/p/Decaying"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Deathtourism TryHackMe profile"
+      >
+        <img src="../images/image2.png" alt="Deathtourism profile picture">
+      </a>
+
+      <div id="NickName">
+        <a
+          href="https://github.com/Deathtourism"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>- Deathtourism</span>
         </a>
-        <div id="NickName">
-          <a href="https://github.com/Systmctl" target="_blank" rel="noopener noreferrer" title="Github Profile" class="IconLink">
-            <span> - Exa </span>
-          </a>
-        </div>
-      </div>
-      <div>
-        <div id="Home"> <span> ~/Home </span> </div>
-        <div id="About"> <span> ~/About </span></div>
-        <div id="Writeups"> <span> ~/Writeups </span> </div> 
-        <div id="Journal"> <span> ~/Journal </span> </div>
       </div>
     </div>
-    <div id="Content">
-        <h1 id="systmctl-journal-tutorial-installing-kali-linux-pentesting">
-  Systmctl - Journal/Tutorial: Installing Kali Linux | Pentesting
-</h1>
 
-<p><img src="https://hackmd.io/_uploads/ryV-U6rmex.png" alt="Gns38"></p>
-
-<blockquote>
-  <p>
-    <strong>Date:</strong> <em>10/06/2025</em><br>
-    <strong>Difficulty:</strong> <em>Beginner</em>
-  </p>
-</blockquote>
-
-<h3 id="-hello-i-m-systmctl-this-is-the-first-documentation-i-am-making-in-the-journal-of-knowledge-this-is-beginner-friendly-and-you-can-do-this-">
-  <strong>
-    Hello! I'm Systmctl. This is the first documentation I am making in the Journal of Knowledge. This is beginner-friendly, and you can do this.
-  </strong>
-</h3>
-
-<hr>
-
-<p><strong>
-  To begin, you need to download a virtualizer (Virtual Machine) in order to run the system within a "virtual" hard drive. There are several options available, and the best ones will be listed below.
-</strong></p>
-
-<blockquote>
-  <ul>
-    <li>Q-Emu</li>
-    <li>Oracle Machine</li>
-    <li>VmWare</li>
-  </ul>
-</blockquote>
-
-<p><em>
-  As you have probably never done this before, I recommend using <a href="https://www.virtualbox.org">Oracle Machine</a>, as it is the most accessible and easiest option to use.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/H1T4g0BXgx.png" alt="RP1K1R5biT"></p>
-
-<p><em>
-  Once you access the website, you will see an option labeled "Windows Hosts", click on it. This is the version intended for Windows operating systems.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/BkMjlCSXee.png" alt="firefox_xBLQCL2kHS"></p>
-
-<p><em>
-  Download the .exe file, install it properly, and open the installed program.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/BJDP-ABQee.png" alt="VirtualBox_yoWsjSGWq4"></p>
-
-<hr>
-
-<p><em>
-  Now that we have installed our virtualizer from <a href="https://www.virtualbox.org">Oracle</a>, we need to install the .iso image of Kali Linux. In this case, you can install any operating system to practice hacking in general; however, Linux distributions offer greater ease when handling tools, are lighter systems, and can be configured to become true security fortresses.
-</em></p>
-
-<p><em>
-  You also don't need to be attached to Kali Linux — it is essentially just a Linux system with pre-installed tools. You could install Parrot OS, which is also focused on hacking, or even choose any other Linux distro and manually install the tools from scratch. However, since you have probably never done this before, it is recommended that you follow my step-by-step guide exactly.
-</em></p>
-
-<p><em>
-  I recommend installing <a href="https://www.qbittorrent.org/">Q-Bittorrent</a>, a torrent client based on the Bittorrent protocol. It is an open-source and trustworthy alternative to uTorrent. In the hacking world, always prefer open-source software.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/BJW0QAr7xe.png" alt="firefox_OM8TRjqs3u"></p>
-
-<p><em>
-  After that, go to the Kali Linux website and download the <a href="https://cdimage.kali.org/kali-2025.1c/kali-linux-2025.1c-installer-amd64.iso.torrent">ISO</a> image using Qbittorrent, then wait for the download to complete.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/ByCR40S7el.png" alt="qbittorrent_dGOVhNciIt"></p>
-
-<hr>
-
-<p><em>
-  After downloading the Kali Linux .iso file, open the Oracle VirtualBox software and click on "New".
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/rkXRLCrmxg.png" alt="VirtualBox_qVenJngAmE"></p>
-
-<p><em>
-  After clicking on "New", assign a name to your Virtual Machine and select the kali-linux.iso image from the directory where you downloaded it.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/rJg4vRB7xl.png" alt="VirtualBox_0jPMRrEFym"></p>
-
-<p><em>
-  After that, click on 'Hardware' and configure the processing and RAM settings for the virtual machine.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/ry7DPAHXex.png" alt="VirtualBox_5Abe4R15it"></p>
-
-<h3 id="-in-this-case-you-will-notice-that-there-are-these-bars-and-up-to-a-certain-point-they-remain-green-this-depends-heavily-on-your-hardware-overall-however-adjust-the-settings-so-that-they-stay-within-the-green-area-exactly-as-shown-in-my-example-">
-  <strong>
-    In this case, you will notice that there are these bars, and up to a certain point they remain green. This depends heavily on your hardware overall; however, adjust the settings so that they stay within the green area, exactly as shown in my example:
-  </strong>
-</h3>
-
-<p><img src="https://hackmd.io/_uploads/S1f2DCr7gg.png" alt="VirtualBox_eXpBgj6oHy"></p>
-
-<p><em>
-  After completing that, click on 'Hard Disk'.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/ryT7O0SQee.png" alt="VirtualBox_mjpwBZryUx"></p>
-
-<h3 id="-this-option-depends-on-the-available-space-on-your-computer-s-hard-drive-specifically-your-hdd-or-ssd-select-an-amount-based-on-your-available-storage-in-my-case-i-will-choose-60gb-">
-  <strong>
-    This option depends on the available space on your computer’s hard drive, specifically your HDD or SSD. Select an amount based on your available storage. In my case, I will choose 60GB.
-  </strong>
-</h3>
-
-<p><em>
-  Once the configuration is complete, finalize the setup.
-</em></p>
-
-<hr>
-
-<p><em>
-  With the virtual machine configured and finalized, let’s click on Start.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/SkeCORrXgl.png" alt="VirtualBox_onRbwWvDGf"></p>
-
-<p><em>
-  After clicking Start, if you have followed the steps correctly, this software should appear:
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/SyJ4t0rmlx.png" alt="VirtualBoxVM_QZi6Ns9ZUs"></p>
-
-<h3 id="it-is-extremely-important-that-you-select-graphical-install-as-it-will-use-a-graphical-interface-to-assist-you-with-the-installation-">
-  It is extremely important that you select Graphical Install, as it will use a graphical interface to assist you with the installation.
-</h3>
-
-<p><em>
-  There are other options, such as Normal Install, which basically requires you to use only the terminal to configure the system from scratch. This option is intended for advanced users and will not be covered in this documentation. However, if you want to challenge yourself and gain extensive knowledge, you may choose Normal Install, but it is not recommended for beginners.
-</em></p>
-
-<hr>
-
-<p><em>
-  After selecting Graphical Install, if everything proceeds correctly, you will notice that you have entered the manual graphical installation environment.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/B1dlj0SQgl.png" alt="VirtualBoxVM_TSUCdDQhwN"></p>
-
-<p><strong>
-  On this first screen, you should select the language for your Operating System and the installation interface.
-</strong></p>
-
-<p><img src="https://hackmd.io/_uploads/HyQ4oRSXge.png" alt="VirtualBoxVM_SXtrKTFE8d"></p>
-
-<p><em>
-  On the second screen, you should select your location.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/Bk1DjABmlg.png" alt="VirtualBoxVM_JbNYGXjS5F"></p>
-
-<p><em>
-  On the third screen, select your keyboard layout correctly.
-</em></p>
-
-<p><em>
-  The installer will perform some basic configurations, just wait patiently.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/r1J0sCHXge.png" alt="VirtualBoxVM_NX2fk1CGq0"></p>
-
-<p><em>
-  On this screen, enter your Hostname, the name your computer will use on the network. In my case, I prefer to use "desktop" to maintain my OPSEC and blend in with others.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/HkyGn0B7xe.png" alt="VirtualBoxVM_ivmH11cGMF"></p>
-
-<p><em>
-  Here, you will choose the password for your User account as well as for the Root user.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/H1dL30Smgl.png" alt="VirtualBoxVM_qDnHoUzUVc"></p>
-
-<h3 id="on-this-screen-it-is-very-important-that-you-select-the-first-option-">
-  On this screen, it is very important that you select the first option.
-</h3>
-
-<p><img src="https://hackmd.io/_uploads/Hkl9hCrXeg.png" alt="VirtualBoxVM_1veGkCDwT8"></p>
-
-<h3 id="on-this-screen-you-must-also-select-the-first-option-without-exception-">
-  On this screen, you must also select the first option without exception.
-</h3>
-
-<p><img src="https://hackmd.io/_uploads/rkPp2RrQlx.png" alt="VirtualBoxVM_jrvJeqyMAb"></p>
-
-<p><strong>
-  Here, you should select the "yes" option to allow modifications to the virtual hard disk.
-</strong></p>
-
-<p><em>
-  The installer will then proceed to install essential components, including the base system and other necessary files. This step may take some time depending on your computer or laptop’s hardware specifications.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/BkSHT0B7xl.png" alt="VirtualBoxVM_tK0sH8yL5J"></p>
-
-<p><em>
-  Here, leave the settings as they are, do not add or remove anything.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/r1uPTCHQlx.png" alt="VirtualBoxVM_zw7idvxr4u"></p>
-
-<p><em>
-  This part takes the longest, and it is normal for it to take quite some time because it is installing the Desktop Environment and the pre-installed tools.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/rJsOeJUmex.png" alt="VirtualBoxVM_FkHVbY8NfM"></p>
-
-<p><em>
-  After the software installation is complete, on this screen you should select "yes".
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/SyYsE1UQee.png" alt="VirtualBoxVM_jBrsNUcfio"></p>
-
-<p><em>
-  After installing the bootloader, you will complete the installation.
-</em></p>
-
-<p><img src="https://hackmd.io/_uploads/HkjX0G8Xgx.png" alt="release-2020.2-login-light"></p>
-
-<p><em>
-  Then, enter the username you chose along with the corresponding password.
-</em></p>
+    <div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
     </div>
-    <footer> 
-        <span> Hacken bedeutet nicht zu zerstören, sondern zu verstehen. </span>
-        <span> @Copyright Systmctl since 2025. </span>
-    </footer>
-  </body>
+  </nav>
+
+  <main>
+    <div class="pathline">
+      <span class="slash">~</span> / journal / linux-installation
+    </div>
+
+    <header class="article-header">
+      <h1>Kali Linux installation<span>.</span></h1>
+
+      <p class="article-description">
+        A beginner-friendly guide to setting up a Kali Linux virtual machine using Oracle VirtualBox.
+      </p>
+
+      <div class="article-meta">
+        <div class="meta-item"><strong>Date:</strong> 10/06/2025</div>
+        <div class="meta-item"><strong>Difficulty:</strong> Beginner</div>
+        <div class="meta-item"><strong>Category:</strong> Linux</div>
+      </div>
+    </header>
+
+    <figure class="cover">
+      <img
+        src="https://hackmd.io/_uploads/ryV-U6rmex.png"
+        alt="Kali Linux installation"
+      >
+    </figure>
+
+    <article class="article-content">
+
+      <p>
+        <strong>
+          Hello! I'm Deathtourism. This is the first documentation I am making in the Journal of Knowledge. This is beginner-friendly, and you can do this.
+        </strong>
+      </p>
+
+      <h2><span>01 /</span> Preparing the virtual machine</h2>
+
+      <p><strong>
+        To begin, you need to download a virtualizer (Virtual Machine) in order to run the system within a "virtual" hard drive. There are several options available, and the best ones will be listed below.
+      </strong></p>
+
+      <ul>
+        <li>Q-Emu</li>
+        <li>Oracle Machine</li>
+        <li>VmWare</li>
+      </ul>
+
+      <p><em>
+        As you have probably never done this before, I recommend using <a href="https://www.virtualbox.org" target="_blank" rel="noopener noreferrer">Oracle Machine</a>, as it is the most accessible and easiest option to use.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/H1T4g0BXgx.png" alt="VirtualBox website">
+      </figure>
+
+      <p><em>
+        Once you access the website, you will see an option labeled "Windows Hosts", click on it. This is the version intended for Windows operating systems.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/BkMjlCSXee.png" alt="VirtualBox Windows Hosts download">
+      </figure>
+
+      <p><em>
+        Download the .exe file, install it properly, and open the installed program.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/BJDP-ABQee.png" alt="VirtualBox application">
+      </figure>
+
+      <hr>
+
+      <h2><span>02 /</span> Downloading Kali Linux</h2>
+
+      <p><em>
+        Now that we have installed our virtualizer from <a href="https://www.virtualbox.org" target="_blank" rel="noopener noreferrer">Oracle</a>, we need to install the .iso image of Kali Linux. In this case, you can install any operating system to practice hacking in general; however, Linux distributions offer greater ease when handling tools, are lighter systems, and can be configured to become true security fortresses.
+      </em></p>
+
+      <p><em>
+        You also don't need to be attached to Kali Linux — it is essentially just a Linux system with pre-installed tools. You could install Parrot OS, which is also focused on hacking, or even choose any other Linux distro and manually install the tools from scratch. However, since you have probably never done this before, it is recommended that you follow my step-by-step guide exactly.
+      </em></p>
+
+      <p><em>
+        I recommend installing <a href="https://www.qbittorrent.org/" target="_blank" rel="noopener noreferrer">Q-Bittorrent</a>, a torrent client based on the Bittorrent protocol. It is an open-source and trustworthy alternative to uTorrent. In the hacking world, always prefer open-source software.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/BJW0QAr7xe.png" alt="Q-Bittorrent website">
+      </figure>
+
+      <p><em>
+        After that, go to the Kali Linux website and download the <a href="https://cdimage.kali.org/kali-2025.1c/kali-linux-2025.1c-installer-amd64.iso.torrent" target="_blank" rel="noopener noreferrer">ISO</a> image using Qbittorrent, then wait for the download to complete.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/ByCR40S7el.png" alt="Kali Linux download in Q-Bittorrent">
+      </figure>
+
+      <hr>
+
+      <h2><span>03 /</span> Creating the virtual machine</h2>
+
+      <p><em>
+        After downloading the Kali Linux .iso file, open the Oracle VirtualBox software and click on "New".
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/rkXRLCrmxg.png" alt="Creating a new VirtualBox machine">
+      </figure>
+
+      <p><em>
+        After clicking on "New", assign a name to your Virtual Machine and select the kali-linux.iso image from the directory where you downloaded it.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/rJg4vRB7xl.png" alt="Virtual machine name and ISO selection">
+      </figure>
+
+      <p><em>
+        After that, click on 'Hardware' and configure the processing and RAM settings for the virtual machine.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/ry7DPAHXex.png" alt="Virtual machine hardware settings">
+      </figure>
+
+      <h3>
+        In this case, you will notice that there are these bars, and up to a certain point they remain green. This depends heavily on your hardware overall; however, adjust the settings so that they stay within the green area, exactly as shown in my example:
+      </h3>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/S1f2DCr7gg.png" alt="Virtual machine resource allocation">
+      </figure>
+
+      <p><em>
+        After completing that, click on 'Hard Disk'.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/ryT7O0SQee.png" alt="Virtual hard disk settings">
+      </figure>
+
+      <h3>
+        This option depends on the available space on your computer’s hard drive, specifically your HDD or SSD. Select an amount based on your available storage. In my case, I will choose 60GB.
+      </h3>
+
+      <p><em>
+        Once the configuration is complete, finalize the setup.
+      </em></p>
+
+      <hr>
+
+      <h2><span>04 /</span> Starting the installation</h2>
+
+      <p><em>
+        With the virtual machine configured and finalized, let’s click on Start.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/SkeCORrXgl.png" alt="Starting the Kali Linux virtual machine">
+      </figure>
+
+      <p><em>
+        After clicking Start, if you have followed the steps correctly, this software should appear:
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/SyJ4t0rmlx.png" alt="Kali Linux boot menu">
+      </figure>
+
+      <h3>
+        It is extremely important that you select Graphical Install, as it will use a graphical interface to assist you with the installation.
+      </h3>
+
+      <p><em>
+        There are other options, such as Normal Install, which basically requires you to use only the terminal to configure the system from scratch. This option is intended for advanced users and will not be covered in this documentation. However, if you want to challenge yourself and gain extensive knowledge, you may choose Normal Install, but it is not recommended for beginners.
+      </em></p>
+
+      <hr>
+
+      <h2><span>05 /</span> Installing Kali Linux</h2>
+
+      <p><em>
+        After selecting Graphical Install, if everything proceeds correctly, you will notice that you have entered the manual graphical installation environment.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/B1dlj0SQgl.png" alt="Kali Linux graphical installer">
+      </figure>
+
+      <p><strong>
+        On this first screen, you should select the language for your Operating System and the installation interface.
+      </strong></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/HyQ4oRSXge.png" alt="Language selection">
+      </figure>
+
+      <p><em>
+        On the second screen, you should select your location.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/Bk1DjABmlg.png" alt="Location selection">
+      </figure>
+
+      <p><em>
+        On the third screen, select your keyboard layout correctly.
+      </em></p>
+
+      <p><em>
+        The installer will perform some basic configurations, just wait patiently.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/r1J0sCHXge.png" alt="Installer configuration">
+      </figure>
+
+      <p><em>
+        On this screen, enter your Hostname, the name your computer will use on the network. In my case, I prefer to use "desktop" to maintain my OPSEC and blend in with others.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/HkyGn0B7xe.png" alt="Hostname configuration">
+      </figure>
+
+      <p><em>
+        Here, you will choose the password for your User account as well as for the Root user.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/H1dL30Smgl.png" alt="User password configuration">
+      </figure>
+
+      <h3>
+        On this screen, it is very important that you select the first option.
+      </h3>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/Hkl9hCrXeg.png" alt="Installation partitioning option">
+      </figure>
+
+      <h3>
+        On this screen, you must also select the first option without exception.
+      </h3>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/rkPp2RrQlx.png" alt="Disk partitioning selection">
+      </figure>
+
+      <p><strong>
+        Here, you should select the "yes" option to allow modifications to the virtual hard disk.
+      </strong></p>
+
+      <p><em>
+        The installer will then proceed to install essential components, including the base system and other necessary files. This step may take some time depending on your computer or laptop’s hardware specifications.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/BkSHT0B7xl.png" alt="Base system installation">
+      </figure>
+
+      <p><em>
+        Here, leave the settings as they are, do not add or remove anything.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/r1uPTCHQlx.png" alt="Software selection">
+      </figure>
+
+      <p><em>
+        This part takes the longest, and it is normal for it to take quite some time because it is installing the Desktop Environment and the pre-installed tools.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/rJsOeJUmex.png" alt="Desktop environment installation">
+      </figure>
+
+      <p><em>
+        After the software installation is complete, on this screen you should select "yes".
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/SyYsE1UQee.png" alt="Bootloader installation confirmation">
+      </figure>
+
+      <p><em>
+        After installing the bootloader, you will complete the installation.
+      </em></p>
+
+      <figure>
+        <img src="https://hackmd.io/_uploads/HkjX0G8Xgx.png" alt="Kali Linux login screen">
+      </figure>
+
+      <p><em>
+        Then, enter the username you chose along with the corresponding password.
+      </em></p>
+
+      <div class="article-end">
+        END OF DOCUMENTATION
+      </div>
+
+    </article>
+  </main>
+
+  <footer>
+    <span>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</span>
+  </footer>
+
   <script src="../js/index.js" defer></script>
-
+</body>
 </html>
