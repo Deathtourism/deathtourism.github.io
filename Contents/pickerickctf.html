@@ -1,71 +1,490 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="A walkthrough of the Pickle Rick CTF on TryHackMe, covering reconnaissance, web enumeration and privilege escalation.">
 
-  <link rel="icon" href="./images/image1.png" type="image/x-icon">
-  <link rel="stylesheet" href="https://necolas.github.io/normalize.css/latest/normalize.css">
-  <link rel="stylesheet" href="../css/index.css">
+  <link rel="icon" href="../images/image1.png" type="image/png">
 
-  <title>Pickle Rick CTF - Deathtourism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <title>Pickle Rick CTF / Deathtourism</title>
+
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #9696a2;
+      --faint: #6f707b;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #NavBar {
+      min-height: 66px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+
+    .Username {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .Username img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    #NickName span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #NavBar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 34px);
+    }
+
+    #NavBar > div:last-child > div {
+      color: #d0cfda;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color .18s ease;
+    }
+
+    #NavBar > div:last-child > div:hover {
+      color: var(--accent);
+    }
+
+    main {
+      width: min(100% - 40px, 760px);
+      margin: 0 auto;
+      padding: 76px 0 100px;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .025em;
+    }
+
+    .breadcrumb span {
+      color: var(--accent);
+    }
+
+    .article-header {
+      margin-bottom: 35px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      max-width: 590px;
+      margin: 15px 0 24px;
+      color: #b7b7c1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .writeup-cover {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 8px;
+    }
+
+    figure {
+      margin: 25px 0 30px;
+    }
+
+    figcaption {
+      margin-top: 9px;
+      color: var(--faint);
+      font: 10px var(--mono);
+      text-align: center;
+      letter-spacing: .035em;
+    }
+
+    .writeup-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 38px;
+    }
+
+    .writeup-meta > span {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 5px;
+      color: var(--muted);
+      font: 10px var(--mono);
+    }
+
+    .writeup-meta strong {
+      margin-right: 5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .writeup-meta a {
+      color: var(--accent);
+      transition: color .18s ease;
+    }
+
+    .writeup-meta a:hover {
+      color: #d2c3f3;
+    }
+
+    .section {
+      margin-top: 48px;
+    }
+
+    .section h2 {
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+
+    .section h2 .number {
+      margin-right: 10px;
+      color: var(--accent);
+      font: 12px var(--mono);
+    }
+
+    .section p {
+      margin: 0 0 19px;
+      color: #c2c2cc;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .section strong {
+      color: #dedde7;
+      font-weight: 600;
+    }
+
+    code,
+    pre {
+      font-family: var(--mono);
+    }
+
+    .section code {
+      color: var(--accent);
+      font-size: .92em;
+    }
+
+    .section pre {
+      overflow-x: auto;
+      margin: 20px 0 25px;
+      padding: 17px 19px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 7px;
+      background: rgba(0, 0, 0, .16);
+      color: #d4c8ed;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .section pre code {
+      color: inherit;
+    }
+
+    .note {
+      margin: 24px 0;
+      padding: 17px 19px;
+      border: 1px solid rgba(183, 164, 223, .2);
+      border-left: 2px solid var(--accent);
+      border-radius: 5px;
+      background: rgba(183, 164, 223, .035);
+      color: #c5c4ce;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .note code {
+      color: var(--accent);
+    }
+
+    /* FLAG REVEAL */
+
+    .flag {
+      width: 100%;
+      margin: 24px 0;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .025);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition:
+        border-color .2s ease,
+        background .2s ease;
+    }
+
+    .flag:hover,
+    .flag:focus-visible {
+      border-color: rgba(183, 164, 223, .4);
+      background: rgba(183, 164, 223, .045);
+      outline: none;
+    }
+
+    .flag-label {
+      color: var(--accent);
+      font: 10px var(--mono);
+      letter-spacing: .05em;
+    }
+
+    .flag-value {
+      color: #dedde7;
+      font: 12px var(--mono);
+      filter: blur(6px);
+      opacity: .35;
+      user-select: none;
+      transition:
+        filter .2s ease,
+        opacity .2s ease;
+    }
+
+    .flag-hint {
+      color: var(--faint);
+      font: 10px var(--mono);
+      letter-spacing: .035em;
+    }
+
+    /* Reveal on hover, focus or tap */
+
+    .flag:hover .flag-value,
+    .flag:focus-visible .flag-value,
+    .flag.revealed .flag-value {
+      filter: blur(0);
+      opacity: 1;
+      user-select: text;
+    }
+
+    .flag:hover .flag-hint,
+    .flag:focus-visible .flag-hint,
+    .flag.revealed .flag-hint {
+      color: var(--accent);
+    }
+
+    .section img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .badge-area {
+      margin-top: 65px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      text-align: center;
+    }
+
+    .badge-area img {
+      display: block;
+      width: min(100%, 320px);
+      height: auto;
+      margin: 0 auto 25px;
+      border-radius: 5px;
+    }
+
+    .end-note {
+      color: var(--faint);
+      font: 11px var(--mono);
+    }
+
+    footer {
+      width: 100%;
+      min-height: 35px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #303035;
+      border-top: 1px solid #3b3b42;
+      color: #777782;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      #NavBar {
+        padding: 13px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      #NavBar > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      #NavBar > div:last-child > div {
+        font-size: 11px;
+      }
+
+      main {
+        width: calc(100% - 38px);
+        padding: 60px 0 75px;
+      }
+
+      .writeup-cover {
+        max-height: 250px;
+      }
+
+      .section {
+        margin-top: 40px;
+      }
+
+      .section h2 {
+        font-size: 17px;
+      }
+
+      figure {
+        margin: 20px 0 25px;
+      }
+
+      .flag {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
-
 
 <body>
 
-  <div id="NavBar">
+  <nav id="NavBar" aria-label="Main navigation">
     <div class="Username">
-      <a href="https://tryhackme.com/p/Deathtourism"
+      <a href="https://tryhackme.com/p/Decaying"
          target="_blank"
          rel="noopener noreferrer"
-         title="TryHackMe Profile">
-        <img src="./images/image2.png" alt="Deathtourism">
+         aria-label="Deathtourism TryHackMe profile">
+        <img src="../images/image2.png" alt="Deathtourism profile picture">
       </a>
 
       <div id="NickName">
         <a href="https://github.com/Deathtourism"
            target="_blank"
-           rel="noopener noreferrer"
-           title="GitHub Profile"
-           class="IconLink">
-          <span> - Deathtourism </span>
+           rel="noopener noreferrer">
+          <span>- Deathtourism</span>
         </a>
       </div>
     </div>
 
     <div>
-      <div id="Home"><span> ~/Home </span></div>
-      <div id="About"><span> ~/About </span></div>
-      <div id="Writeups"><span> ~/Writeups </span></div>
-      <div id="Journal"><span> ~/Journal </span></div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
     </div>
-  </div>
+  </nav>
 
-  <main id="Content">
-
+  <main>
     <article class="writeup-page">
 
-      <div class="breadcrumb">~ / writeups / tryhackme / pickle-rick</div>
+      <div class="breadcrumb">
+        <span>~</span> / writeups / tryhackme / pickle-rick
+      </div>
 
-      <h1>Pickle Rick CTF.</h1>
+      <header class="article-header">
+        <h1>Pickle Rick CTF<span>.</span></h1>
 
-      <p class="subtitle">
-        A walkthrough of the Pickle Rick challenge on TryHackMe,
-        covering reconnaissance, web enumeration and privilege escalation.
-      </p>
+        <p class="subtitle">
+          A walkthrough of the Pickle Rick challenge on TryHackMe,
+          covering reconnaissance, web enumeration and privilege escalation.
+        </p>
 
-      <figure>
-        <img class="writeup-cover"
-             src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg"
-             alt="Pickle Rick CTF Cover">
-        <figcaption>TRYHACKME / PICKLE RICK</figcaption>
-      </figure>
+        <figure>
+          <img class="writeup-cover"
+               src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg"
+               alt="Pickle Rick CTF Cover">
+          <figcaption>TRYHACKME / PICKLE RICK</figcaption>
+        </figure>
+      </header>
 
       <div class="writeup-meta">
         <span><strong>DATE</strong> / 29.05.2025</span>
@@ -80,7 +499,7 @@
       </div>
 
       <section class="section">
-        <h2><span class="number">00</span> Introduction</h2>
+        <h2><span class="number">00 /</span> Introduction</h2>
 
         <p>
           In this writeup, I'll walk through the Pickle Rick CTF,
@@ -131,7 +550,7 @@
       </section>
 
       <section class="section">
-        <h2><span class="number">01</span> Reconnaissance</h2>
+        <h2><span class="number">01 /</span> Reconnaissance</h2>
 
         <p>
           Next comes directory enumeration. Tools such as FFUF can
@@ -219,7 +638,7 @@
       </section>
 
       <section class="section">
-        <h2><span class="number">02</span> Initial Access</h2>
+        <h2><span class="number">02 /</span> Initial Access</h2>
 
         <figure>
           <img src="https://hackmd.io/_uploads/ry5V1mLGlg.png"
@@ -233,10 +652,11 @@
           We also find the first ingredient.
         </p>
 
-        <div class="flag">
+        <button class="flag" type="button" aria-label="Reveal Flag 01" aria-expanded="false">
           <span class="flag-label">FLAG 01</span>
           <span class="flag-value">mr. meeseek hair</span>
-        </div>
+          <span class="flag-hint">HOVER TO REVEAL</span>
+        </button>
 
         <p>
           Now that we have a terminal-like interface, the next step
@@ -276,7 +696,7 @@
       </section>
 
       <section class="section">
-        <h2><span class="number">03</span> Privilege Escalation</h2>
+        <h2><span class="number">03 /</span> Privilege Escalation</h2>
 
         <figure>
           <img src="https://hackmd.io/_uploads/BJY_mXIfge.png"
@@ -306,10 +726,11 @@
           <figcaption>12 / SECOND FLAG</figcaption>
         </figure>
 
-        <div class="flag">
+        <button class="flag" type="button" aria-label="Reveal Flag 02" aria-expanded="false">
           <span class="flag-label">FLAG 02</span>
           <span class="flag-value">1 jerry tear</span>
-        </div>
+          <span class="flag-hint">HOVER TO REVEAL</span>
+        </button>
 
         <p>
           The next step is checking the available privileges.
@@ -339,10 +760,11 @@
           the Pickle Rick challenge.
         </p>
 
-        <div class="flag">
+        <button class="flag" type="button" aria-label="Reveal Flag 03" aria-expanded="false">
           <span class="flag-label">FLAG 03</span>
           <span class="flag-value">fleeb juice</span>
-        </div>
+          <span class="flag-hint">HOVER TO REVEAL</span>
+        </button>
 
         <figure>
           <img src="https://hackmd.io/_uploads/SJfbUmUfel.png"
@@ -354,22 +776,29 @@
       <section class="badge-area">
         <img src="https://tryhackme-badges.s3.amazonaws.com/Deathtourism.png"
              alt="TryHackMe Badge">
+
         <p class="end-note">
           // end of writeup, more challenges to come.
         </p>
       </section>
 
     </article>
-
-    <div id="WriteupViewer"></div>
-
   </main>
 
   <footer>
     <span>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</span>
   </footer>
 
-  <script src="../js/index.js" defer></script>
+  <script src="../js/index.js"></script>
+
+  <script>
+    document.querySelectorAll(".flag").forEach(flag => {
+      flag.addEventListener("click", () => {
+        const revealed = flag.classList.toggle("revealed");
+        flag.setAttribute("aria-expanded", String(revealed));
+      });
+    });
+  </script>
 
 </body>
 </html>
