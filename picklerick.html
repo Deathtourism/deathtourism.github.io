@@ -14,20 +14,22 @@
 </head>
 
   <style>
-  #Content:has(.writeup-page) {
-    display: block;
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    padding: 76px 20px 90px;
-  }
+#Content:has(article.writeup-page) {
+  display: block;
+  flex: 1 0 auto;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 76px 20px 90px;
+  background: linear-gradient(to bottom, #303036, #27272a 50%);
+}
 
-  #Content .writeup-page {
-    display: block;
-    width: min(100%, 690px);
-    margin: 0 auto;
-    color: #CECFE5;
-  }
+#Content .writeup-page {
+  display: block;
+  width: min(100%, 690px);
+  margin: 0 auto;
+  color: #CECFE5;
+}
 
   .writeup-page .breadcrumb,
   .writeup-page figcaption,
