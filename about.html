@@ -89,6 +89,20 @@
       .file-list li { grid-template-columns: 1fr; gap: 5px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+    footer {
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+footer a {
+  color: var(--muted);
+  transition: color .18s ease;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
   </style>
 </head>
 <body>
