@@ -1,1 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="Deathtourism security, ethics and responsible use.">
+  <link rel="icon" href="./images/image1.png" type="image/x-icon">
+  <title>Security & Ethics - Deathtourism</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #9696a2;
+      --faint: #6f707b;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { min-height: 100%; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #NavBar {
+      min-height: 66px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+    .Username { display: flex; align-items: center; gap: 12px; }
+    .Username img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    #NickName span { font-size: 14px; font-weight: 600; }
+    #NavBar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 34px);
+    }
+    #NavBar > div:last-child > div {
+      color: #d0cfda;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color .18s ease;
+    }
+    #NavBar > div:last-child > div:hover { color: var(--accent); }
+
+    main {
+      width: min(100% - 40px, 690px);
+      margin: auto;
+      padding: 100px 0 112px;
+    }
+    .intro {
+      margin: 0 auto 76px;
+      max-width: 590px;
+    }
+    .pathline {
+      margin-bottom: 23px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .025em;
+    }
+    .pathline .slash { color: var(--accent); }
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 35px);
+      line-height: 1.2;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+    .intro-copy {
+      max-width: 530px;
+      margin: 17px 0 0;
+      color: #b7b7c1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+    .intro-copy .mark { color: var(--accent); font-family: var(--mono); }
+    .signature {
+      margin-top: 27px;
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+
+    .activity {
+      max-width: 590px;
+      margin: 0 auto;
+    }
+    .activity-block + .activity-block { margin-top: 38px; }
+    .section-title {
+      margin: 0 0 14px;
+      color: #d4d3df;
+      font-size: 16px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -.025em;
+    }
+    .section-title .hash {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 400;
+    }
+    .entry {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 7px 10px;
+      margin-left: 5px;
+      border-left: 1px solid transparent;
+      color: #c4c4cf;
+      font-size: 13px;
+      transition: color .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .entry:hover {
+      color: #eeeaf9;
+      border-left-color: var(--accent);
+      background: rgba(255,255,255,.025);
+    }
+    .entry small {
+      flex: 0 0 auto;
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+    .all-link {
+      display: inline-block;
+      margin: 10px 0 0 15px;
+      color: var(--muted);
+      font: 10px var(--mono);
+      transition: color .18s ease;
+    }
+    .all-link:hover { color: var(--accent); }
+
+    .bottom-note {
+      max-width: 590px;
+      margin: 66px auto 0;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--faint);
+      font: 10px var(--mono);
+    }
+    footer {
+      width: 100%;
+      min-height: 35px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #303035;
+      border-top: 1px solid #3b3b42;
+      color: #777782;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      #NavBar {
+        padding: 13px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+      #NavBar > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      #NavBar > div:last-child > div { font-size: 11px; }
+      main { width: calc(100% - 38px); padding: 75px 0 82px; }
+      .intro { margin-bottom: 60px; }
+      .bottom-note { flex-direction: column; gap: 8px; }
+      .entry { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav id="NavBar" aria-label="Main navigation">
+    <div class="Username">
+      <a href="https://tryhackme.com/p/Decaying" target="_blank" rel="noopener noreferrer" aria-label="TryHackMe profile">
+        <img src="./images/image2.png" alt="Profile">
+      </a>
+      <div id="NickName">
+        <a href="https://github.com/Deathtourism" target="_blank" rel="noopener noreferrer">
+          <span>- Deathtourism</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="intro">
+      <div class="pathline"><span class="slash">~</span> / ethics / index</div>
+
+      <h1>Security & Ethics<span style="color:var(--accent)">.</span></h1>
+
+      <p class="intro-copy">
+        Здравствуйте, мои дорогие агенты.
+      </p>
+
+      <div class="signature">[ knowledge comes with responsibility. ]</div>
+    </section>
+
+    <section class="activity" aria-label="Security and ethics">
+
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Purpose:</h2>
+
+        Deathtourism is a personal knowledge archive focused on technology, Linux, networking, and information security.
+
+        The purpose of this website is to document personal studies, technical experiments, educational resources, and practical learning experiences.
+
+      </div>
+
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Educational Use:</h2>
+
+        All writeups, tutorials, and technical documentation are provided for educational and informational purposes.
+
+        Practical security exercises are intended to be conducted in controlled environments, such as CTF platforms, virtual machines, and authorized laboratories.
+
+      </div>
+
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Authorized Testing:</h2>
+
+        Any security testing or assessment must be performed only on systems owned by the individual or where explicit authorization has been granted.
+
+        Unauthorized access, disruption, data theft, or damage to third-party systems is not encouraged or supported.
+
+      </div>
+
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Responsible Disclosure:</h2>
+
+        Security vulnerabilities should be handled responsibly and reported through appropriate channels, respecting the affected parties and applicable laws.
+
+      </div>
+
+      <div class="activity-block">
+        <h2 class="section-title"><span class="hash"># ~</span> Disclaimer:</h2>
+
+        The author is not responsible for misuse of the information published on this website. Visitors are responsible for ensuring that their activities comply with applicable laws and regulations.
+
+      </div>
+
+      <div class="bottom-note">
+        <span>currently documenting: /security /systems /research</span>
+        <span>last known state: learning_</span>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</footer>
+
+  <script src="./js/index.js" defer></script>
+
+</body>
+</html>
