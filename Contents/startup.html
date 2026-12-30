@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#29292d">
+  <meta name="description" content="A walkthrough of the Startup CTF on TryHackMe, covering reconnaissance, enumeration and privilege escalation.">
+
+  <link rel="icon" href="../images/image1.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <title>Startup CTF / Deathtourism</title>
+
+  <style>
+    :root {
+      --page: #29292d;
+      --bar: #242427;
+      --bar-border: #39393f;
+      --text: #d7d8e2;
+      --muted: #9696a2;
+      --faint: #6f707b;
+      --accent: #b7a4df;
+      --mono: "IBM Plex Mono", monospace;
+      --sans: "Inter", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    #NavBar {
+      min-height: 66px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: var(--bar);
+      border-bottom: 1px solid var(--bar-border);
+    }
+
+    .Username {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .Username img {
+      width: 40px;
+      height: 40px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    #NickName span {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    #NavBar > div:last-child {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 34px);
+    }
+
+    #NavBar > div:last-child > div {
+      color: #d0cfda;
+      font-size: 13px;
+      cursor: pointer;
+      transition: color .18s ease;
+    }
+
+    #NavBar > div:last-child > div:hover {
+      color: var(--accent);
+    }
+
+    main {
+      width: min(100% - 40px, 760px);
+      margin: 0 auto;
+      padding: 76px 0 100px;
+      flex: 1;
+    }
+
+    .breadcrumb {
+      margin-bottom: 22px;
+      color: var(--muted);
+      font: 11px var(--mono);
+      letter-spacing: .025em;
+    }
+
+    .breadcrumb span {
+      color: var(--accent);
+    }
+
+    .article-header {
+      margin-bottom: 35px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(27px, 4vw, 36px);
+      line-height: 1.25;
+      letter-spacing: -.055em;
+      font-weight: 600;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      max-width: 590px;
+      margin: 15px 0 24px;
+      color: #b7b7c1;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .writeup-cover {
+      display: block;
+      width: 100%;
+      max-height: 390px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 8px;
+    }
+
+    figure {
+      margin: 25px 0 30px;
+    }
+
+    figcaption {
+      margin-top: 9px;
+      color: var(--faint);
+      font: 10px var(--mono);
+      text-align: center;
+      letter-spacing: .035em;
+    }
+
+    .writeup-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 0 0 38px;
+    }
+
+    .writeup-meta > span {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 5px;
+      color: var(--muted);
+      font: 10px var(--mono);
+    }
+
+    .writeup-meta strong {
+      margin-right: 5px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .writeup-meta a {
+      color: var(--accent);
+      transition: color .18s ease;
+    }
+
+    .writeup-meta a:hover {
+      color: #d2c3f3;
+    }
+
+    .section {
+      margin-top: 48px;
+    }
+
+    .section h2 {
+      margin: 0 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.4;
+      font-weight: 600;
+      letter-spacing: -.035em;
+    }
+
+    .section h2 .number {
+      margin-right: 10px;
+      color: var(--accent);
+      font: 12px var(--mono);
+    }
+
+    .section p {
+      margin: 0 0 19px;
+      color: #c2c2cc;
+      font-size: 13px;
+      line-height: 1.95;
+    }
+
+    .section strong {
+      color: #dedde7;
+      font-weight: 600;
+    }
+
+    code,
+    pre {
+      font-family: var(--mono);
+    }
+
+    .section code {
+      color: var(--accent);
+      font-size: .92em;
+    }
+
+    .section pre {
+      overflow-x: auto;
+      margin: 20px 0 25px;
+      padding: 17px 19px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 7px;
+      background: rgba(0, 0, 0, .16);
+      color: #d4c8ed;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    .section pre code {
+      color: inherit;
+    }
+
+    .note {
+      margin: 24px 0;
+      padding: 17px 19px;
+      border: 1px solid rgba(183, 164, 223, .2);
+      border-left: 2px solid var(--accent);
+      border-radius: 5px;
+      background: rgba(183, 164, 223, .035);
+      color: #c5c4ce;
+      font-size: 12px;
+      line-height: 1.9;
+    }
+
+    .note code {
+      color: var(--accent);
+    }
+
+    /* FLAG REVEAL */
+
+    .flag {
+      width: 100%;
+      margin: 24px 0;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 6px;
+      background: rgba(255, 255, 255, .025);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition:
+        border-color .2s ease,
+        background .2s ease;
+    }
+
+    .flag:hover,
+    .flag:focus-visible {
+      border-color: rgba(183, 164, 223, .4);
+      background: rgba(183, 164, 223, .045);
+      outline: none;
+    }
+
+    .flag-label {
+      color: var(--accent);
+      font: 10px var(--mono);
+      letter-spacing: .05em;
+    }
+
+    .flag-value {
+      color: #dedde7;
+      font: 12px var(--mono);
+      filter: blur(6px);
+      opacity: .35;
+      user-select: none;
+      transition:
+        filter .2s ease,
+        opacity .2s ease;
+    }
+
+    .flag-hint {
+      color: var(--faint);
+      font: 10px var(--mono);
+      letter-spacing: .035em;
+    }
+
+    .flag:hover .flag-value,
+    .flag:focus-visible .flag-value,
+    .flag.revealed .flag-value {
+      filter: blur(0);
+      opacity: 1;
+      user-select: text;
+    }
+
+    .flag:hover .flag-hint,
+    .flag:focus-visible .flag-hint,
+    .flag.revealed .flag-hint {
+      color: var(--accent);
+    }
+
+    .section img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .02);
+    }
+
+    .badge-area {
+      margin-top: 65px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      text-align: center;
+    }
+
+    .badge-area img {
+      display: block;
+      width: min(100%, 320px);
+      height: auto;
+      margin: 0 auto 25px;
+      border-radius: 5px;
+    }
+
+    .end-note {
+      color: var(--faint);
+      font: 11px var(--mono);
+    }
+
+    footer {
+      width: 100%;
+      min-height: 35px;
+      padding: 9px 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #303035;
+      border-top: 1px solid #3b3b42;
+      color: #777782;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    @media (max-width: 620px) {
+      #NavBar {
+        padding: 13px 15px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+      }
+
+      #NavBar > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      #NavBar > div:last-child > div {
+        font-size: 11px;
+      }
+
+      main {
+        width: calc(100% - 38px);
+        padding: 60px 0 75px;
+      }
+
+      .writeup-cover {
+        max-height: 250px;
+      }
+
+      .section {
+        margin-top: 40px;
+      }
+
+      .section h2 {
+        font-size: 17px;
+      }
+
+      figure {
+        margin: 20px 0 25px;
+      }
+
+      .flag {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav id="NavBar" aria-label="Main navigation">
+    <div class="Username">
+      <a href="https://tryhackme.com/p/Decaying"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Deathtourism TryHackMe profile">
+        <img src="../images/image2.png" alt="Deathtourism profile picture">
+      </a>
+
+      <div id="NickName">
+        <a href="https://github.com/Deathtourism"
+           target="_blank"
+           rel="noopener noreferrer">
+          <span>- Deathtourism</span>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div id="Home"><span>~/Home</span></div>
+      <div id="About"><span>~/About</span></div>
+      <div id="Writeups"><span>~/Writeups</span></div>
+      <div id="Journal"><span>~/Journal</span></div>
+    </div>
+  </nav>
+
+  <main>
+    <article class="writeup-page">
+
+      <div class="breadcrumb">
+        <span>~</span> / writeups / tryhackme / startup
+      </div>
+
+      <header class="article-header">
+        <h1>Startup CTF<span>.</span></h1>
+
+        <p class="subtitle">
+          A walkthrough of the Startup challenge on TryHackMe,
+          covering reconnaissance, enumeration and privilege escalation.
+        </p>
+
+        <figure>
+          <!-- Replace with your Startup cover image -->
+          <div class="note">[ STARTUP COVER IMAGE ]</div>
+          <figcaption>TRYHACKME / STARTUP</figcaption>
+        </figure>
+      </header>
+
+      <div class="writeup-meta">
+        <span><strong>DATE</strong> / [DATE]</span>
+        <span><strong>DIFFICULTY</strong> / BEGINNER</span>
+        <span><strong>PLATFORM</strong> / TRYHACKME</span>
+        <span><strong>CATEGORY</strong> / HACKING</span>
+        <span>
+          <strong>ROOM</strong> /
+          <a href="https://tryhackme.com/room/startup"
+             target="_blank"
+             rel="noopener noreferrer">Startup ↗</a>
+        </span>
+      </div>
+
+      <!-- 00 / INTRODUCTION -->
+
+      <section class="section">
+        <h2><span class="number">00 /</span> Introduction</h2>
+
+        <p>
+          Let's wait for the room to start, beginning the CTF.
+          This room is designed to train beginners. Since I believe
+          most people reading this are beginners, I'll give this
+          audience more attention. Soon, I'll be publishing
+          medium-level rooms, followed by hard and insane ones,
+          like a "Rank-Up" system (Solo Leveling reference).
+        </p>
+      </section>
+
+      <!-- 01 / RECONNAISSANCE -->
+
+      <section class="section">
+        <h2><span class="number">01 /</span> Reconnaissance</h2>
+
+        <p>
+          Once the machine has started, we are given its IP address.
+          Check the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 01 / TARGET MACHINE IP ADDRESS ]</div>
+          <figcaption>01 / TARGET MACHINE</figcaption>
+        </figure>
+
+        <p>
+          This IP will be used to perform network reconnaissance
+          and identify which ports are open. The first thing I'll do
+          is run <code>rustscan -a</code> against the machine's IP address.
+          See the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 02 / RUSTSCAN COMMAND ]</div>
+          <figcaption>02 / RUSTSCAN</figcaption>
+        </figure>
+
+        <p>
+          Basically, RustScan scans the network by sending requests.
+          Depending on the responses it receives, RustScan returns
+          an output indicating which ports are open and which services
+          are running on them.
+        </p>
+
+        <p>
+          The RustScan scan has finished and returned its results.
+          We have three open ports, as shown in the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 03 / RUSTSCAN RESULTS ]</div>
+          <figcaption>03 / OPEN PORTS</figcaption>
+        </figure>
+
+        <p>
+          As we can see from the RustScan results, there is an HTTP
+          port open. This means there is a website running, so let's
+          take a closer look.
+        </p>
+
+        <p>
+          Upon entering the website, we can see something very simple:
+          a maintenance page with no apparent design. Many people might
+          think there is nothing interesting here, but take a look
+          at the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 04 / WEBSITE MAINTENANCE PAGE ]</div>
+          <figcaption>04 / WEBSITE</figcaption>
+        </figure>
+
+        <p>
+          Looking at the website's page source, we don't find anything
+          particularly interesting at first glance, as usual.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 05 / PAGE SOURCE ]</div>
+          <figcaption>05 / SOURCE INSPECTION</figcaption>
+        </figure>
+
+        <p>
+          But don't worry. Every website may contain hidden directories.
+          Just because you haven't found anything immediately doesn't
+          mean there isn't something there. Now let's move on to
+          directory FUZZING.
+        </p>
+
+        <p>
+          Let's start the fuzzing process. See the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 06 / FFUF SCAN ]</div>
+          <figcaption>06 / DIRECTORY FUZZING</figcaption>
+        </figure>
+
+        <p>
+          In the screenshot, I used the following command:
+        </p>
+
+        <pre><code>ffuf -s -w pathdawordlist -u urldosite</code></pre>
+
+        <p>
+          The <code>-s</code> option is used to hide unsuccessful
+          request output and similar results.
+        </p>
+
+        <p>
+          The first FFUF result revealed something interesting.
+          Take a look at the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 07 / FFUF RESULTS ]</div>
+          <figcaption>07 / DISCOVERED DIRECTORY</figcaption>
+        </figure>
+
+        <p>
+          The <code>files</code> directory might contain something useful,
+          so let's check it out.
+        </p>
+
+        <p>
+          When entering the <code>files</code> directory, you will
+          come across a page similar to the one shown in the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 08 / FILES DIRECTORY ]</div>
+          <figcaption>08 / FILES</figcaption>
+        </figure>
+
+        <p>
+          Things are starting to get interesting. First, let's examine
+          <code>notice.txt</code>.
+        </p>
+
+        <p>
+          After examining <code>notice.txt</code>, we found some
+          "useful" information. It may not be useful for the current
+          stage, but it could come in handy later.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 09 / NOTICE.TXT ]</div>
+          <figcaption>09 / NOTICE</figcaption>
+        </figure>
+
+        <p>
+          We found the username <strong>Maya</strong>.
+        </p>
+
+        <p>
+          Maybe this will become interesting later...
+        </p>
+
+        <p>
+          Let's continue looking around.
+        </p>
+
+        <p>
+          The <code>important.jpg</code> file only gave us a rather
+          pointless image:
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 10 / IMPORTANT.JPG ]</div>
+          <figcaption>10 / IMAGE FILE</figcaption>
+        </figure>
+
+        <p>
+          However, let's take a look at its metadata to see if
+          there is anything interesting.
+        </p>
+
+        <p>
+          I downloaded the image and used ExifTool to try to extract
+          something useful, but it seems to be just a pointless image
+          after all.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 11 / EXIFTOOL OUTPUT ]</div>
+          <figcaption>11 / METADATA ANALYSIS</figcaption>
+        </figure>
+
+        <p>
+          After examining these two files, we haven't found anything
+          interesting. Finally, I'll check whether there is a
+          <code>robots.txt</code> file that, for some reason, might
+          not have appeared in the FFUF scan.
+        </p>
+
+        <p>
+          As I expected, there isn't one. So now we can move on
+          to a stage that will probably give us more results.
+        </p>
+
+        <p>
+          RustScan showed us three open ports. HTTP doesn't seem
+          to contain anything particularly interesting, and SSH requires
+          a username before we can even consider further authentication
+          testing. Therefore, our next option after HTTP is FTP with
+          anonymous login. Let's check it out.
+        </p>
+
+        <p>
+          To connect to FTP, simply type <code>ftp</code> followed
+          by the machine's IP address, as shown in the screenshot below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 12 / FTP CONNECTION ]</div>
+          <figcaption>12 / FTP</figcaption>
+        </figure>
+
+        <p>
+          Let's try logging in as <code>anonymous</code>, which is
+          a common default. When prompted for a password, simply
+          press Enter.
+        </p>
+
+        <p>
+          And that's it! We have successfully logged into the
+          anonymous FTP server.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 13 / ANONYMOUS FTP LOGIN ]</div>
+          <figcaption>13 / FTP ACCESS</figcaption>
+        </figure>
+
+        <p>
+          Now let's take a look at the available files using
+          the <code>ls</code> command.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 14 / FTP DIRECTORY LISTING ]</div>
+          <figcaption>14 / FTP FILES</figcaption>
+        </figure>
+
+        <p>
+          With this discovery, we know that the FTP server is directly
+          related to the website. This means we can upload a reverse
+          shell to gain access to the system's terminal.
+        </p>
+
+        <p>
+          Let's visit a reverse shell generator to obtain a shell.
+          First, choose a shell type and create the file using the
+          appropriate extension for the shell you selected.
+        </p>
+
+        <p>
+          Then, go to the FTP console and type <code>put</code>
+          followed by the filename.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 15 / FTP FILE UPLOAD ]</div>
+          <figcaption>15 / FILE UPLOAD</figcaption>
+        </figure>
+
+        <p>
+          Now let's check the website and see whether our file is there.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 16 / UPLOADED FILE ]</div>
+          <figcaption>16 / WEBSITE FILES</figcaption>
+        </figure>
+
+        <p>
+          Bingo! The file is now inside their system. Next, we'll
+          start Netcat listening on port <code>1337</code>. After that,
+          we should receive a connection and gain access to the terminal.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 17 / NETCAT LISTENER ]</div>
+          <figcaption>17 / NETCAT</figcaption>
+        </figure>
+
+        <p>
+          Now let's navigate to the website's directory, access
+          <code>rev.php</code>, and reload the page.
+        </p>
+
+        <p>
+          That's it! Access granted.
+        </p>
+      </section>
+
+      <!-- 02 / ACCESS GRANTED -->
+
+      <section class="section">
+        <h2><span class="number">02 /</span> Access Granted</h2>
+
+        <p>
+          We are now inside their terminal.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 18 / INITIAL TERMINAL ACCESS ]</div>
+          <figcaption>18 / TERMINAL ACCESS</figcaption>
+        </figure>
+
+        <p>
+          By typing <code>ls</code>, we discover several files,
+          including one called <code>recipe.txt</code>.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 19 / RECIPE.TXT ]</div>
+          <figcaption>19 / RECIPE FILE</figcaption>
+        </figure>
+
+        <p>
+          This is the first answer. It will be listed below, but you
+          don't need to look at it if you don't want to. The website
+          has an option to reveal or hide the answer in case you want
+          to solve it yourself.
+        </p>
+
+        <button class="flag" type="button"
+                aria-label="Reveal first answer"
+                aria-expanded="false">
+          <span class="flag-label">FIRST ANSWER</span>
+          <span class="flag-value">[ANSWER]</span>
+          <span class="flag-hint">HOVER TO REVEAL</span>
+        </button>
+
+        <p>
+          Now let's spawn a shell to make things easier.
+          The command will be listed below.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 20 / SHELL UPGRADE ]</div>
+          <figcaption>20 / SHELL</figcaption>
+        </figure>
+
+        <p>
+          Now that we have spawned the shell, let's take a look
+          around the machine.
+        </p>
+
+        <p>
+          In the screenshot below, we discover that there is a user
+          named <strong>Lennie</strong>, but we cannot access this
+          account yet.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 21 / SYSTEM USERS ]</div>
+          <figcaption>21 / USER ENUMERATION</figcaption>
+        </figure>
+
+        <p>
+          By running <code>ls</code>, we discover a directory called
+          <code>incidents</code>. So I navigated to
+          <code>/incidents</code> using <code>cd</code> and ran
+          <code>ls -la</code> to inspect its contents.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 22 / INCIDENTS DIRECTORY ]</div>
+          <figcaption>22 / INCIDENTS</figcaption>
+        </figure>
+
+        <p>
+          Inside this directory, there is a <code>.pcapng</code> file
+          that may contain useful information. So let's transfer it
+          to our machine for further examination.
+        </p>
+
+        <p>
+          We'll start an HTTP server using Python. The command
+          is listed below:
+        </p>
+
+        <pre><code>python3 -m http.server 8080</code></pre>
+
+        <p>
+          After that, all we had to do was run <code>wget</code>
+          using the machine's IP address and the filename.
+        </p>
+
+        <p>
+          The file is now saved on our machine.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 23 / PCAP FILE TRANSFER ]</div>
+          <figcaption>23 / FILE TRANSFER</figcaption>
+        </figure>
+
+        <p>
+          Now let's analyze it. This file can be inspected using
+          Wireshark. Simply open Wireshark and load the file.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 24 / WIRESHARK ]</div>
+          <figcaption>24 / PACKET ANALYSIS</figcaption>
+        </figure>
+
+        <p>
+          We need to look for information in the captured traffic
+          that could lead us to something important.
+        </p>
+
+        <p>
+          After examining the Wireshark logs, I discovered the
+          password in one of them.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 25 / WIRESHARK FINDINGS ]</div>
+          <figcaption>25 / DISCOVERED INFORMATION</figcaption>
+        </figure>
+
+        <p>
+          Now we have Lennie's password.
+        </p>
+
+        <p>
+          We can log in directly through SSH.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 26 / SSH LOGIN ]</div>
+          <figcaption>26 / SSH ACCESS</figcaption>
+        </figure>
+
+        <p>
+          By running <code>ls</code>, we find the
+          <code>user.txt</code> flag.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 27 / USER FLAG ]</div>
+          <figcaption>27 / USER FLAG</figcaption>
+        </figure>
+
+        <p>
+          Now that we've found the second flag, we can move on
+          to the final stage of the challenge: obtaining
+          <code>root.txt</code>.
+        </p>
+
+        <p>
+          Running <code>ls</code> reveals a directory called
+          <code>script</code>. After entering it with <code>cd</code>,
+          we run <code>ls -la</code> and discover a file named
+          <code>print.sh</code> that can be modified.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 28 / PRINT.SH FILE ]</div>
+          <figcaption>28 / SCRIPT DIRECTORY</figcaption>
+        </figure>
+
+        <p>
+          With this, we can execute a reverse shell through
+          <code>print.sh</code>.
+        </p>
+
+        <p>
+          Let's edit it using Nano.
+        </p>
+
+        <figure>
+          <div class="note">[ SCREENSHOT 29 / NANO EDITOR ]</div>
+          <figcaption>29 / PRINT.SH MODIFICATION</figcaption>
+        </figure>
+
+        <p>
+          And that's it! We have successfully gained root access
+          and obtained the final flag.
+        </p>
+      </section>
+
+      <section class="badge-area">
+        <img src="https://cdn-images.tryhackme.com/public-profile/Decaying/badge-dark-c26e23b0976a.png"
+             alt="Deathtourism's TryHackMe badge."
+             width="400">
+
+        <p class="end-note">
+          // end of writeup, more challenges to come.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer>
+    <span>Hacken bedeutet nicht zu zerstören, sondern zu verstehen.</span>
+  </footer>
+
+  <script src="../js/index.js"></script>
+
+  <script>
+    document.querySelectorAll(".flag").forEach(flag => {
+      flag.addEventListener("click", () => {
+        const revealed = flag.classList.toggle("revealed");
+        flag.setAttribute("aria-expanded", String(revealed));
+      });
+    });
+  </script>
+
+</body>
+</html>
