@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -206,13 +207,22 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px 18px;
+      gap: 18px;
       flex-wrap: wrap;
       background: #303035;
       border-top: 1px solid #3b3b42;
       color: #777782;
       text-align: center;
       font-size: 11px;
+    }
+
+    footer a {
+      color: var(--muted);
+      transition: color .18s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent);
     }
 
     @media (max-width: 620px) {
@@ -250,19 +260,6 @@
         transition: none !important;
       }
     }
-    footer {
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-footer a {
-  color: var(--muted);
-  transition: color .18s ease;
-}
-
-footer a:hover {
-  color: var(--accent);
-}
   </style>
 </head>
 
@@ -312,28 +309,43 @@ footer a:hover {
       <h2 class="section-title">
         <span class="hash"># ~</span> TryHackMe
       </h2>
-<div id="WriteupsList">
-  <a href="./Contents/picklerick.html" class="writeup-card">
-    <img
-      src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg"
-      alt="Pickle Rick CTF writeup"
-    >
 
-    <h2>Pickle Rick CTF TryHackMe</h2>
-    <p class="category">CTF / Beginner</p>
-    <p>
-      A walkthrough of the Pickle Rick challenge on TryHackMe.
-    </p>
-  </a>
-</div>
+      <div id="WriteupsList">
+        <a href="./Contents/picklerickctf.html" class="writeup-card">
+          <img
+            src="https://hackmd.io/_uploads/r1DK4f8zxe.jpg"
+            alt="Pickle Rick CTF writeup"
+          >
+
+          <h2>Pickle Rick CTF TryHackMe</h2>
+          <p class="category">CTF / Beginner</p>
+          <p>
+            A walkthrough of the Pickle Rick challenge on TryHackMe.
+          </p>
+        </a>
+
+        <a href="./Contents/startup.html" class="writeup-card">
+          <img
+            src="./images/StartupCTF/Icon.png"
+            alt="Startup CTF writeup"
+          >
+
+          <h2>Startup CTF TryHackMe</h2>
+          <p class="category">CTF / Beginner</p>
+          <p>
+            A walkthrough of the Startup challenge on TryHackMe.
+          </p>
+        </a>
+      </div>
     </section>
   </main>
 
- <footer>
+  <footer>
     Hacken bedeutet nicht zu zerstören, sondern zu verstehen.
     <a href="./ethics.html">Security & Ethics</a>
   </footer>
 
-  <script src="../js/index.js" defer></script>
+  <script src="./js/index.js" defer></script>
 </body>
 </html>
+```
