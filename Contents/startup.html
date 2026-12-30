@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -267,7 +268,6 @@
       color: var(--accent);
     }
 
-
     .flag {
       width: 100%;
       margin: 24px 0;
@@ -283,9 +283,7 @@
       cursor: pointer;
       text-align: left;
       font-family: inherit;
-      transition:
-        border-color .2s ease,
-        background .2s ease;
+      transition: border-color .2s ease, background .2s ease;
     }
 
     .flag:hover,
@@ -307,9 +305,7 @@
       filter: blur(6px);
       opacity: .35;
       user-select: none;
-      transition:
-        filter .2s ease,
-        opacity .2s ease;
+      transition: filter .2s ease, opacity .2s ease;
     }
 
     .flag-hint {
@@ -476,7 +472,9 @@
         </p>
 
         <figure>
-          <img src="../images/StartupCTF/Icon.png" alt="Startup CTF">
+          <img class="writeup-cover"
+               src="../images/StartupCTF/Icon.png"
+               alt="Startup CTF cover">
           <figcaption>TRYHACKME / STARTUP</figcaption>
         </figure>
       </header>
@@ -506,7 +504,7 @@
           like a "Rank-Up" system (Solo Leveling reference).
         </p>
       </section>
-      
+
       <section class="section">
         <h2><span class="number">01 /</span> Reconnaissance</h2>
 
@@ -516,7 +514,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Machine Ip.png">
+          <img src="../images/StartupCTF/Machine Ip.png" alt="Target machine IP address">
           <figcaption>01 / TARGET MACHINE</figcaption>
         </figure>
 
@@ -528,7 +526,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Rustscan.png">
+          <img src="../images/StartupCTF/Rustscan.png" alt="RustScan command">
           <figcaption>02 / RUSTSCAN</figcaption>
         </figure>
 
@@ -545,7 +543,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/RustscanResult.png">
+          <img src="../images/StartupCTF/RustscanResult.png" alt="RustScan results showing open ports">
           <figcaption>03 / OPEN PORTS</figcaption>
         </figure>
 
@@ -563,7 +561,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Site.png">
+          <img src="../images/StartupCTF/Site.png" alt="Startup website">
           <figcaption>04 / WEBSITE</figcaption>
         </figure>
 
@@ -573,7 +571,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/SiteSource.png">
+          <img src="../images/StartupCTF/SiteSource.png" alt="Website page source">
           <figcaption>05 / SOURCE INSPECTION</figcaption>
         </figure>
 
@@ -589,7 +587,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Fuzzing.png">
+          <img src="../images/StartupCTF/Fuzzing.png" alt="Directory fuzzing process">
           <figcaption>06 / DIRECTORY FUZZING</figcaption>
         </figure>
 
@@ -610,7 +608,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/FFuFResult1.png">
+          <img src="../images/StartupCTF/FFuFResult1.png" alt="FFUF discovered directory">
           <figcaption>07 / DISCOVERED DIRECTORY</figcaption>
         </figure>
 
@@ -625,7 +623,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/FilesWebDirectory.png">
+          <img src="../images/StartupCTF/FilesWebDirectory.png" alt="Files web directory">
           <figcaption>08 / FILES</figcaption>
         </figure>
 
@@ -641,7 +639,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Noticestxt.png">
+          <img src="../images/StartupCTF/Noticestxt.png" alt="Contents of notice.txt">
           <figcaption>09 / NOTICE</figcaption>
         </figure>
 
@@ -649,13 +647,9 @@
           We found the username <strong>Maya</strong>.
         </p>
 
-        <p>
-          Maybe this will become interesting later...
-        </p>
+        <p>Maybe this will become interesting later...</p>
 
-        <p>
-          Let's continue looking around.
-        </p>
+        <p>Let's continue looking around.</p>
 
         <p>
           The <code>important.jpg</code> file only gave us a rather
@@ -663,7 +657,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Importantejpg.png">
+          <img src="../images/StartupCTF/Importantejpg.png" alt="Downloaded important.jpg image">
           <figcaption>10 / IMAGE FILE</figcaption>
         </figure>
 
@@ -679,7 +673,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/ExiftoolResult.png">
+          <img src="../images/StartupCTF/ExiftoolResult.png" alt="ExifTool metadata results">
           <figcaption>11 / METADATA ANALYSIS</figcaption>
         </figure>
 
@@ -709,7 +703,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/FTPAnonymous.png">
+          <img src="../images/StartupCTF/FTPAnonymous.png" alt="FTP anonymous login prompt">
           <figcaption>12 / FTP</figcaption>
         </figure>
 
@@ -725,7 +719,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/FTPAnonymous.png">
+          <img src="../images/StartupCTF/FTPAnonymous.png" alt="Successful anonymous FTP login">
           <figcaption>13 / FTP ACCESS</figcaption>
         </figure>
 
@@ -735,7 +729,7 @@
         </p>
 
         <figure>
-          <div class="note"><img src="./images/StartupCTF/FTP.png"></div>
+          <img src="../images/StartupCTF/FTP.png" alt="Files available on the FTP server">
           <figcaption>14 / FTP FILES</figcaption>
         </figure>
 
@@ -757,7 +751,7 @@
         </p>
 
         <figure>
-         <img src="./images/StartupCTF/RevShellUpload.png">
+          <img src="../images/StartupCTF/RevShellUpload.png" alt="File upload screenshot">
           <figcaption>15 / FILE UPLOAD</figcaption>
         </figure>
 
@@ -766,7 +760,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/SuccessUploadRev.png">
+          <img src="../images/StartupCTF/SuccessUploadRev.png" alt="Uploaded file visible on the website">
           <figcaption>16 / WEBSITE FILES</figcaption>
         </figure>
 
@@ -777,7 +771,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Listening.png">
+          <img src="../images/StartupCTF/Listening.png" alt="Netcat listening screenshot">
           <figcaption>17 / NETCAT</figcaption>
         </figure>
 
@@ -786,21 +780,16 @@
           <code>rev.php</code>, and reload the page.
         </p>
 
-        <p>
-          That's it! Access granted.
-        </p>
+        <p>That's it! Access granted.</p>
       </section>
-
 
       <section class="section">
         <h2><span class="number">02 /</span> Access Granted</h2>
 
-        <p>
-          We are now inside their terminal.
-        </p>
+        <p>We are now inside their terminal.</p>
 
         <figure>
-          <img src="./images/StartupCTF/RevShellSucess.png">
+          <img src="../images/StartupCTF/RevShellSucess.png" alt="Terminal access">
           <figcaption>18 / TERMINAL ACCESS</figcaption>
         </figure>
 
@@ -810,7 +799,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Recipetxt.png">
+          <img src="../images/StartupCTF/Recipetxt.png" alt="Contents of recipe.txt">
           <figcaption>19 / RECIPE FILE</figcaption>
         </figure>
 
@@ -826,7 +815,7 @@
                 aria-expanded="false">
           <span class="flag-label">FIRST ANSWER</span>
           <span class="flag-value">love</span>
-          <span class="flag-hint">HOVER TO REVEAL</span>
+          <span class="flag-hint">CLICK TO REVEAL</span>
         </button>
 
         <p>
@@ -835,7 +824,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/ShellSpawn.png">
+          <img src="../images/StartupCTF/ShellSpawn.png" alt="Shell session">
           <figcaption>20 / SHELL</figcaption>
         </figure>
 
@@ -851,7 +840,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Lennie.png">
+          <img src="../images/StartupCTF/Lennie.png" alt="User enumeration showing Lennie">
           <figcaption>21 / USER ENUMERATION</figcaption>
         </figure>
 
@@ -863,7 +852,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Incidents.png">
+          <img src="../images/StartupCTF/Incidents.png" alt="Incidents directory contents">
           <figcaption>22 / INCIDENTS</figcaption>
         </figure>
 
@@ -885,12 +874,10 @@
           using the machine's IP address and the filename.
         </p>
 
-        <p>
-          The file is now saved on our machine.
-        </p>
+        <p>The file is now saved on our machine.</p>
 
         <figure>
-          <img src="./images/StartupCTF/PcaPng.png">
+          <img src="../images/StartupCTF/PcaPng.png" alt="PCAPNG file transfer">
           <figcaption>23 / FILE TRANSFER</figcaption>
         </figure>
 
@@ -900,7 +887,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Wireshark.png">
+          <img src="../images/StartupCTF/Wireshark.png" alt="Wireshark packet analysis">
           <figcaption>24 / PACKET ANALYSIS</figcaption>
         </figure>
 
@@ -915,20 +902,16 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/CaughtPassword.png">
+          <img src="../images/StartupCTF/CaughtPassword.png" alt="Information found in captured traffic">
           <figcaption>25 / DISCOVERED INFORMATION</figcaption>
         </figure>
 
-        <p>
-          Now we have Lennie's password.
-        </p>
+        <p>Now we have Lennie's password.</p>
 
-        <p>
-          We can log in directly through SSH.
-        </p>
+        <p>We can log in directly through SSH.</p>
 
         <figure>
-          <img src="./images/StartupCTF/SSH.png">
+          <img src="../images/StartupCTF/SSH.png" alt="SSH login">
           <figcaption>26 / SSH ACCESS</figcaption>
         </figure>
 
@@ -938,7 +921,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Usertxt.png">
+          <img src="../images/StartupCTF/Usertxt.png" alt="user.txt flag">
           <figcaption>27 / USER FLAG</figcaption>
         </figure>
 
@@ -956,7 +939,7 @@
         </p>
 
         <figure>
-          <img src="./images/StartupCTF/Scripts.png">
+          <img src="../images/StartupCTF/Scripts.png" alt="Script directory contents">
           <figcaption>28 / SCRIPT DIRECTORY</figcaption>
         </figure>
 
@@ -965,12 +948,10 @@
           <code>print.sh</code>.
         </p>
 
-        <p>
-          Let's edit it using Nano.
-        </p>
+        <p>Let's edit it using Nano.</p>
 
         <figure>
-          <img src="./images/StartupCTF/NanoEdit.png">
+          <img src="../images/StartupCTF/NanoEdit.png" alt="Editing print.sh in Nano">
           <figcaption>29 / PRINT.SH MODIFICATION</figcaption>
         </figure>
 
@@ -1010,3 +991,4 @@
 
 </body>
 </html>
+```
